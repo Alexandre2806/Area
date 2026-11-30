@@ -1,0 +1,31 @@
+# Les serveurs de base des spikes de persistance (SQLite n'en a pas besoin : c'est un fichier).
+# Lancer : docker compose up -d   ·   Arrêter et tout effacer : docker compose down -v
+# Ports décalés (55432, 57017) pour ne pas gêner une base déjà installée sur la machine.
+services:
+  postgresql:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: area
+      POSTGRES_PASSWORD: area          # spike seulement : le vrai mot de passe viendra du .env
+      POSTGRES_DB: area_spike
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U area -d area_spike"]
+      interval: 2s
+      retries: 30
+
+  mongodb:
+    image: mongo:8.0
+    # Les transactions MongoDB demandent un replica set, même avec un seul serveur :
+    # on le démarre en replica set « rs0 », et le healthcheck l'initialise au premier passage.
+    # Sans authentification : avec un replica set, l'activer demande en plus un fichier de clé
+    # partagé (keyFile), à générer et à monter avec les bons droits.
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "57017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval",
+             "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]}).ok }"]
+      interval: 2s
+      retries: 30
