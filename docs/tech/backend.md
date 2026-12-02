@@ -95,4 +95,4 @@ Justification des notes :
 
 - Spikes : `spikes/backend/fastapi/`, `spikes/backend/nestjs/`, `spikes/backend/go/`, chacun avec son `SPIKE.md`.
 - Comparaison : `spikes/DISTANCE.md`.
-- Mesures relançables depuis `spikes/backend/` : `.\run-spikes.ps1 -Bench` pour les performances, `.\run-spikes.ps1 -Audit` pour les failles.
+- Mesures relançables depuis `spikes/backend/` : `./run-spikes.sh --bench` pour les performances, `./run-spikes.sh --audit` pour les failles.

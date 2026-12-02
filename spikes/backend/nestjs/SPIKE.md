@@ -55,7 +55,7 @@ Avec les versions du départ du spike (NestJS 10), `npm audit` trouvait 11 faill
 
 ## Performances mesurées
 
-Même machine pour les 3 spikes, 50 connexions en parallèle, 8 s par mesure (outil : `spikes/backend/bench/`, relançable avec `.\run-spikes.ps1 -Bench`).
+Même machine pour les 3 spikes, 50 connexions en parallèle, 8 s par mesure (outil : `spikes/backend/bench/`, relançable avec `./run-spikes.sh --bench`).
 
 | Mesure | Résultat |
 |---|---|

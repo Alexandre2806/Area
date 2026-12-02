@@ -8,9 +8,9 @@ Il sert à comparer les 3 spikes back-end dans les mêmes conditions.
 
 Depuis `spikes/backend`, le script lance chaque serveur puis le mesure :
 
-```powershell
-.\run-spikes.ps1 -Bench              # les 3 spikes, 8 s par mesure
-.\run-spikes.ps1 -Bench -Seconds 15  # mesures plus longues
+```bash
+./run-spikes.sh --bench               # les 3 spikes, 8 s par mesure
+./run-spikes.sh --bench --seconds 15 # mesures plus longues
 ```
 
 ## À la main

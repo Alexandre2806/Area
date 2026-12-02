@@ -41,11 +41,11 @@ govulncheck ./...
 
 ## Audit des dépendances
 
-Outil : `govulncheck`. Aucune dépendance tierce : l'audit ne porte que sur la bibliothèque standard de la version de Go installée. Il se lance avec `.\run-spikes.ps1 -Spike go -Audit`.
+Outil : `govulncheck`. Aucune dépendance tierce : l'audit ne porte que sur la bibliothèque standard de la version de Go installée. Il se lance avec `./run-spikes.sh go --audit`.
 
 ## Performances mesurées
 
-Même machine pour les 3 spikes, 50 connexions en parallèle, 8 s par mesure (outil : `spikes/backend/bench/`, relançable avec `.\run-spikes.ps1 -Bench`).
+Même machine pour les 3 spikes, 50 connexions en parallèle, 8 s par mesure (outil : `spikes/backend/bench/`, relançable avec `./run-spikes.sh --bench`).
 
 | Mesure | Résultat |
 |---|---|

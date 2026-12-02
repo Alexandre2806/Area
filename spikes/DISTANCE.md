@@ -35,7 +35,7 @@ Les 3 spikes atteignent les 7 étapes. La distance est donc la même ; la diffé
 
 ## Performances
 
-Même machine pour les 3 spikes, 50 connexions en parallèle, 8 s par mesure. Outil : `spikes/backend/bench/` ; pour relancer : `.\run-spikes.ps1 -Bench`.
+Même machine pour les 3 spikes, 50 connexions en parallèle, 8 s par mesure. Outil : `spikes/backend/bench/` ; pour relancer : `./run-spikes.sh --bench`.
 
 | | FastAPI | NestJS | Go |
 |---|---|---|---|
