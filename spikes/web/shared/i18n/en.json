@@ -1,0 +1,22 @@
+{
+  "title": "New workflow",
+  "server": "Server",
+  "name": "Workflow name",
+  "trigger": "Trigger",
+  "reaction": "Reaction",
+  "action": "Action",
+  "choose": "— Choose —",
+  "message": "Message",
+  "insert": "Insert a value",
+  "add": "Add a reaction",
+  "remove": "Remove",
+  "up": "Move up",
+  "down": "Move down",
+  "save": "Save",
+  "saved": "Workflow saved.",
+  "nameRequired": "Give the workflow a name.",
+  "chooseAction": "Choose an action.",
+  "needReaction": "Add at least one reaction.",
+  "switch": "Français",
+  "switchLang": "fr"
+}

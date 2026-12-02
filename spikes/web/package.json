@@ -1,0 +1,26 @@
+{
+  "name": "area-spikes-web",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "react",
+    "vue",
+    "svelte"
+  ],
+  "scripts": {
+    "api": "openapi-typescript shared/api/openapi.json -o shared/api/schema.d.ts",
+    "test": "playwright test tests",
+    "bench": "playwright test bench"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.6",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0"
+  }
+}

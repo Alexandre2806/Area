@@ -1,0 +1,22 @@
+{
+  "title": "Nouveau workflow",
+  "server": "Serveur",
+  "name": "Nom du workflow",
+  "trigger": "Déclencheur",
+  "reaction": "Réaction",
+  "action": "Action",
+  "choose": "— Choisir —",
+  "message": "Message",
+  "insert": "Insérer une donnée",
+  "add": "Ajouter une réaction",
+  "remove": "Supprimer",
+  "up": "Monter",
+  "down": "Descendre",
+  "save": "Enregistrer",
+  "saved": "Workflow enregistré.",
+  "nameRequired": "Donnez un nom au workflow.",
+  "chooseAction": "Choisissez une action.",
+  "needReaction": "Ajoutez au moins une réaction.",
+  "switch": "English",
+  "switchLang": "en"
+}

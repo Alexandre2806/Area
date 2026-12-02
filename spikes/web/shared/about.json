@@ -1,0 +1,24 @@
+{
+  "services": [
+    {
+      "name": "timer",
+      "actions": [{ "name": "every_day", "keys": ["date", "time"] }],
+      "reactions": []
+    },
+    {
+      "name": "github",
+      "actions": [{ "name": "new_issue", "keys": ["title", "author", "url"] }],
+      "reactions": [{ "name": "create_issue", "keys": ["issue_url"] }]
+    },
+    {
+      "name": "gmail",
+      "actions": [{ "name": "email_received", "keys": ["subject", "sender"] }],
+      "reactions": [{ "name": "send_email", "keys": ["message_id"] }]
+    },
+    {
+      "name": "discord",
+      "actions": [{ "name": "new_message", "keys": ["content", "author"] }],
+      "reactions": [{ "name": "send_message", "keys": ["message_id"] }]
+    }
+  ]
+}
