@@ -1,0 +1,150 @@
+/* Mêmes couleurs que le prototype mobile ; chaque texte respecte le contraste WCAG AA (4,5:1). */
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0d141d;
+  color: #e8edf2;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.muted {
+  margin: 4px 0 20px;
+  color: #8c9aa8;
+  font-size: 0.85rem;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filters button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border: 1px solid #2c3743;
+  border-radius: 9px;
+  background: none;
+  color: #e1e6eb;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: #28334e;
+  background: #28334e;
+  color: #9baeff;
+}
+
+.filters button:focus-visible {
+  outline: 2px solid #9baeff;
+  outline-offset: 2px;
+}
+
+.cards {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 17px;
+  background: #1a2530;
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #75818d;
+}
+
+.active .dot {
+  background: #45d39a;
+}
+
+.error .dot {
+  background: #ff7777;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+h2 {
+  margin: 0 0 7px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.paused h2 {
+  color: #89939d;
+}
+
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #8c9aa8;
+  font-size: 0.75rem;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.github { background: #2d3b4a; }
+.gmail { background: #c5221f; }
+.calendar { background: #1967d2; }
+.discord { background: #4752c4; }
+.spotify { background: #1db954; color: #0d141d; }
+.timer { background: #e69a18; color: #0d141d; }
+.http { background: #5a6573; }
+.ollama { background: #f0f0f0; color: #0d141d; }
+
+.run {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.result {
+  color: #8c9aa8;
+}
+
+.error .result {
+  color: #ff7777;
+}
