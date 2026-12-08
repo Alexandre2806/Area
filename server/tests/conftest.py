@@ -1,6 +1,7 @@
 import os
 import tempfile
 
+os.environ["JWT_SECRET"] = "test-secret-with-at-least-32-characters"
 os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", f"sqlite:///{tempfile.mkdtemp()}/test.db")
 
 import pytest

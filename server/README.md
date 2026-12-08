@@ -9,6 +9,7 @@ Depuis le dossier `server/`, avec Python 3.12 ou plus :
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
+export JWT_SECRET=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
 .venv/bin/python -m app.main
 ```
 
@@ -58,4 +59,7 @@ Les tests utilisent SQLite par défaut. Pour les lancer sur PostgreSQL : `TEST_D
 |---|---|---|
 | `PORT` | port d'écoute du serveur | `8080` |
 | `DATABASE_URL` | adresse PostgreSQL | `postgresql+psycopg://area:area@localhost:5432/area` |
+| `JWT_SECRET` | clé de signature des tokens, 32 caractères minimum (obligatoire) | aucune |
+| `ACCESS_TOKEN_MINUTES` | durée du token d'accès | `15` |
+| `REFRESH_TOKEN_DAYS` | durée du refresh token | `7` |
 | `TEST_DATABASE_URL` | base utilisée par les tests | fichier SQLite temporaire |
