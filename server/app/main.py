@@ -1,3 +1,5 @@
+import logging
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.routing import APIRoute
@@ -12,6 +14,7 @@ def operation_name(route: APIRoute) -> str:
     return route.name
 
 
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s %(message)s")
 get_secret()
 registry.load()
 

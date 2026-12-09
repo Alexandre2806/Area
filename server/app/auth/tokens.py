@@ -27,6 +27,10 @@ def create_refresh_token(user_id: int) -> str:
     return create_token(user_id, "refresh", timedelta(days=settings.REFRESH_TOKEN_DAYS))
 
 
+def create_confirm_token(user_id: int) -> str:
+    return create_token(user_id, "confirm", timedelta(hours=settings.CONFIRM_TOKEN_HOURS))
+
+
 def read_token(token: str, token_type: str) -> int | None:
     try:
         payload = jwt.decode(token, get_secret(), algorithms=[ALGORITHM], options={"require": ["sub", "type", "exp"]})

@@ -62,4 +62,9 @@ Les tests utilisent SQLite par défaut. Pour les lancer sur PostgreSQL : `TEST_D
 | `JWT_SECRET` | clé de signature des tokens, 32 caractères minimum (obligatoire) | aucune |
 | `ACCESS_TOKEN_MINUTES` | durée du token d'accès | `15` |
 | `REFRESH_TOKEN_DAYS` | durée du refresh token | `7` |
+| `CONFIRM_TOKEN_HOURS` | durée du lien de confirmation | `24` |
+| `PUBLIC_URL` | adresse du serveur dans le lien de confirmation | `http://localhost:<PORT>` |
+| `SMTP_HOST` / `SMTP_PORT` | serveur d'envoi des mails (Mailpit en dev) | `localhost` / `1025` |
+| `MAIL_FROM` | expéditeur des mails | `AREA <no-reply@area.local>` |
+| `RATE_LIMIT_ATTEMPTS` / `RATE_LIMIT_SECONDS` | tentatives permises par IP et par email sur inscription et connexion | `5` / `60` |
 | `TEST_DATABASE_URL` | base utilisée par les tests | fichier SQLite temporaire |
