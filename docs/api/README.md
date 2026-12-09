@@ -26,8 +26,14 @@ Les erreurs ont toujours la forme `{"detail": ...}`.
 
 | Code | Quand | `detail` |
 |---|---|---|
-| 401 | pas connecté | `"not_authenticated"` |
+| 400 | lien de confirmation faux ou expiré | `"invalid_confirmation_link"` |
+| 401 | pas connecté, ou token d'accès faux ou expiré | `"not_authenticated"` |
+| 401 | mauvais email ou mot de passe | `"invalid_credentials"` |
+| 401 | refresh token faux ou expiré | `"invalid_refresh_token"` |
+| 403 | email pas encore confirmé | `"email_not_confirmed"` |
 | 404 | le workflow n'existe pas, ou il appartient à un autre utilisateur | `"workflow_not_found"` |
+| 409 | email déjà inscrit | `"email_already_registered"` |
+| 429 | trop de tentatives (en-tête `Retry-After` en secondes) | `"too_many_attempts"` |
 | 422 | le corps de la requête est mal formé (champ manquant, mauvais type…) | la liste des champs en erreur |
 
 `detail` est un code et non une phrase : c'est au client de l'afficher dans la langue de l'utilisateur.
@@ -49,6 +55,10 @@ Un test vérifie que `openapi.json` correspond au code : s'il échoue, il suffit
 
 Une exécution a le statut `"succeeded"` ou `"failed"`. En cas d'échec, `error` explique quel nœud a échoué et pourquoi, par exemple `"unknown reaction: discord.send_message"`.
 
-## Pas encore dans le contrat
+## Se connecter
 
-- la connexion et l'inscription, qui seront ajoutées quand elles seront codées.
+1. `POST /auth/register` avec `{"email", "password"}` (8 caractères minimum) : un mail de confirmation est envoyé.
+2. Le lien du mail appelle `GET /auth/confirm?token=…`. `POST /auth/resend-confirmation` renvoie un lien.
+3. `POST /auth/login` répond `{"access_token", "refresh_token", "token_type"}`.
+4. Chaque route protégée attend l'en-tête `Authorization: Bearer <access_token>`.
+5. Le token d'accès dure 15 min. `POST /auth/refresh` avec `{"refresh_token"}` en donne un nouveau.
