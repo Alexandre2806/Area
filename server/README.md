@@ -67,4 +67,7 @@ Les tests utilisent SQLite par défaut. Pour les lancer sur PostgreSQL : `TEST_D
 | `SMTP_HOST` / `SMTP_PORT` | serveur d'envoi des mails (Mailpit en dev) | `localhost` / `1025` |
 | `MAIL_FROM` | expéditeur des mails | `AREA <no-reply@area.local>` |
 | `RATE_LIMIT_ATTEMPTS` / `RATE_LIMIT_SECONDS` | tentatives permises par IP et par email sur inscription et connexion | `5` / `60` |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | app OAuth Google | aucune (service désactivé) |
+| `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | app OAuth Discord | aucune (service désactivé) |
+| `OAUTH_STATE_MINUTES` | durée du `state` OAuth | `10` |
 | `TEST_DATABASE_URL` | base utilisée par les tests | fichier SQLite temporaire |

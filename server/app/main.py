@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.routing import APIRoute
 
 from app import settings
-from app.api import about, auth, ping, runs, workflows
+from app.api import about, auth, oauth, ping, runs, workflows
 from app.auth.tokens import get_secret
 from app.connectors import registry
 
@@ -24,6 +24,7 @@ app.include_router(about.router)
 app.include_router(workflows.router)
 app.include_router(runs.router)
 app.include_router(auth.router)
+app.include_router(oauth.router)
 
 if __name__ == "__main__":
     get_secret()
