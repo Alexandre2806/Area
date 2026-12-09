@@ -18,6 +18,17 @@ Le serveur écoute sur le port 8080, ou sur celui de la variable `PORT`. Ensuite
 - http://localhost:8080/openapi.json donne la description OpenAPI ;
 - http://localhost:8080/docs affiche la page Swagger.
 
+## Lancer avec Docker
+
+Depuis le dossier `server/` :
+
+```bash
+docker build -t area-server .
+docker run -p 8080:8080 -e DATABASE_URL=postgresql+psycopg://area:area@host.docker.internal:5432/area area-server
+```
+
+Au démarrage, le conteneur applique les migrations (`alembic upgrade head`), puis lance le serveur. Il a besoin de `DATABASE_URL` pour joindre PostgreSQL, et vérifie lui-même qu'il répond sur `/ping` (état `healthy` dans `docker ps`).
+
 ## Base de données
 
 PostgreSQL, adresse dans `DATABASE_URL`. Depuis `server/` :
