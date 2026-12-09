@@ -15,7 +15,6 @@ def operation_name(route: APIRoute) -> str:
 
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s %(message)s")
-get_secret()
 registry.load()
 
 app = FastAPI(title="AREA", version="0.1.0", generate_unique_id_function=operation_name)
@@ -27,4 +26,5 @@ app.include_router(runs.router)
 app.include_router(auth.router)
 
 if __name__ == "__main__":
+    get_secret()
     uvicorn.run(app, host="0.0.0.0", port=settings.PORT)

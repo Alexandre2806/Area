@@ -70,13 +70,15 @@ def test_login_refuses_wrong_password_and_unknown_email(db, outbox):
     register_confirmed(outbox)
     for response in (login(password="wrong-password"), login(email="nobody@example.com")):
         assert response.status_code == 401
-        assert response.json() == {"detail": "invalid email or password"}
+        assert response.json() == {"detail": "invalid_credentials"}
 
 
 def test_protected_route_needs_a_valid_access_token(db, outbox):
     register_confirmed(outbox)
     tokens = login().json()
-    assert client.get("/auth/me").status_code == 401
+    missing = client.get("/auth/me")
+    assert missing.status_code == 401
+    assert missing.json() == {"detail": "not_authenticated"}
     assert client.get("/auth/me", headers=auth_header("garbage")).status_code == 401
     assert client.get("/auth/me", headers=auth_header(tokens["refresh_token"])).status_code == 401
     expired = create_token(1, "access", timedelta(seconds=-1))
@@ -117,7 +119,7 @@ def test_unconfirmed_account_cannot_log_in(db):
     register()
     response = login()
     assert response.status_code == 403
-    assert response.json() == {"detail": "email not confirmed"}
+    assert response.json() == {"detail": "email_not_confirmed"}
 
 
 def test_unconfirmed_account_with_wrong_password_gets_401(db):
@@ -194,3 +196,12 @@ def test_attempts_are_logged_without_password(db, outbox, caplog):
     assert "login success email=alice@example.com" in caplog.text
     assert "secret-password-42" not in caplog.text
     assert "wrong-secret-99" not in caplog.text
+
+
+def test_workflow_routes_use_the_real_login(db, outbox):
+    assert client.get("/workflows").json() == {"detail": "not_authenticated"}
+    register_confirmed(outbox)
+    tokens = login().json()
+    response = client.get("/workflows", headers=auth_header(tokens["access_token"]))
+    assert response.status_code == 200
+    assert response.json() == []
