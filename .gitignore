@@ -1,0 +1,2 @@
+# Secrets locaux : seul .env.example est commité.
+.env
