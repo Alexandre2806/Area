@@ -32,9 +32,15 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET:?missing in .env}
+      PUBLIC_URL: http://localhost:${SERVER_PORT:-8080}
+      SMTP_HOST: mail
+      SMTP_PORT: 1025
     depends_on:
       db:
         condition: service_healthy
+      mail:
+        condition: service_started
     ports:
       - "${SERVER_PORT:-8080}:8080"
 
