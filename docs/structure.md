@@ -86,6 +86,7 @@ Le code des spikes reste dans le dépôt : c'est une preuve pour les docs de cho
 
 ```
 docs/
+├── api/            contrat OpenAPI du serveur (généré depuis le code) et mock
 ├── tech/           docs de choix de stack (backend.md, persistence.md, frontend.md)
 ├── adr/            Architecture Decision Records, numérotés (0001-nom.md…)
 ├── architecture/   questions d'archi, doc d'architecture, modèle du moteur
@@ -96,6 +97,7 @@ docs/
 
 | Dossier | Responsable |
 |---|---|
+| `api/` | Thomas |
 | `tech/` | l'auteur de chaque choix (Thomas, Yohan, Julien, Alex) |
 | `adr/` | Julien, avec l'auteur de chaque décision |
 | `architecture/`, `planning/` | Thomas, chacun complète sa partie |
