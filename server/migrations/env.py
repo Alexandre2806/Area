@@ -7,7 +7,7 @@ from app import settings
 from app.db.models import Base
 
 if context.config.config_file_name:
-    fileConfig(context.config.config_file_name)
+    fileConfig(context.config.config_file_name, disable_existing_loggers=False)
 
 
 def run_offline() -> None:
