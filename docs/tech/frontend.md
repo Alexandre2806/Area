@@ -95,7 +95,7 @@ Justification des notes :
 
 - **Le plus lourd des 3** (87,7 kB de JavaScript compressé, contre 37,5 kB pour Svelte). Acceptable : l'application est derrière une connexion, utilisée sur ordinateur, et s'affiche en moins de 60 ms ici.
 - **Le plus de code à écrire** (145 lignes contre 112 pour Svelte).
-- **Rien ne vérifie l'accessibilité à la compilation.** On compense avec `eslint-plugin-jsx-a11y` dans le lint et les tests axe à chaque PR, comme dans le spike.
+- **Rien ne vérifie l'accessibilité à la compilation.** On compense avec les règles `jsx-a11y` d'oxlint dans le lint et les tests axe à chaque PR, comme dans le spike. Oxlint plutôt qu'ESLint : les plugins ESLint ne gèrent pas encore TypeScript 7 ni ESLint 10.
 - **Rien n'est partagé avec le mobile** (Kotlin, voir `docs/tech/mobile.md`) : écrans, traductions et accessibilité sont faits deux fois.
 
 ## Sécurité
