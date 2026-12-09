@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router'
+import LanguageSwitch from './LanguageSwitch'
 
 // Cadre commun à toutes les pages : l'en-tête, puis la page courante.
 export default function Layout() {
@@ -6,6 +7,7 @@ export default function Layout() {
     <>
       <header>
         <Link to="/">AREA</Link>
+        <LanguageSwitch />
       </header>
       <main>
         <Outlet />

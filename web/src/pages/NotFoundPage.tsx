@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next'
+
 export default function NotFoundPage() {
-  return <h1>Page introuvable</h1>
+  const { t } = useTranslation()
+  return <h1>{t('notFound')}</h1>
 }
