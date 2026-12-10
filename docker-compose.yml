@@ -38,12 +38,24 @@ services:
     ports:
       - "${SERVER_PORT:-8080}:8080"
 
+  # Construit l'APK Android
+  apk:
+    build: ./mobile
+    volumes:
+      - apk-data:/apk
+
   # Client web React
   web:
     build: ./web
     restart: unless-stopped
+    depends_on:
+      apk:
+        condition: service_completed_successfully
+    volumes:
+      - apk-data:/apk:ro
     ports:
       - "${WEB_PORT:-8081}:80"
 
 volumes:
   db-data:
+  apk-data:
