@@ -5,7 +5,7 @@ from app.auth.current_user import get_current_user
 from app.connectors import registry
 from app.connectors.base import Param, Reaction, Service
 from app.db.models import User, Workflow, WorkflowNode
-from app.engine.executor import run_workflow
+from app.engine.executor import CONDITION_OPERATORS, run_workflow
 from app.main import app
 
 SENT_MESSAGES: list[str] = []
@@ -112,6 +112,16 @@ def test_condition_false_runs_only_the_no_branch(db, owner):
     assert run.node_values["node_1"] == {"result": "no"}
 
 
+@pytest.mark.parametrize("operator", CONDITION_OPERATORS)
+def test_every_operator_accepted_at_save_time_can_run(db, owner, operator):
+    condition = {**WEEKEND_CONDITION, "parameters": {**WEEKEND_CONDITION["parameters"], "operator": operator}}
+    workflow = add_workflow(db, owner, [TRIGGER, condition, message("Oui", "yes"), message("Non", "no")])
+
+    run = run_workflow(db, workflow, {"weekday": "monday"})
+
+    assert run.status == "succeeded"
+
+
 def test_failing_reaction_stops_the_run(db, owner):
     failing = {"kind": "reaction", "service": "test", "name": "always_fails", "parameters": {}}
     workflow = add_workflow(db, owner, [TRIGGER, failing, message("Jamais envoyé")])
@@ -130,6 +140,16 @@ def test_unknown_value_stops_the_run(db, owner):
 
     assert run.status == "failed"
     assert run.error == "unknown value: {{ trigger.missing }}"
+
+
+def test_value_that_looks_like_a_key_arrives_as_plain_text(client, db, owner):
+    workflow = add_workflow(db, owner, [TRIGGER, message("Nous sommes {{ trigger.weekday }}")])
+
+    trigger_values = {"weekday": "{{ trigger.date }}", "date": "2026-12-16"}
+    response = client.post(f"/workflows/{workflow.id}/run", json={"trigger_values": trigger_values})
+
+    assert response.json()["status"] == "succeeded"
+    assert SENT_MESSAGES == ["Nous sommes {{ trigger.date }}"]
 
 
 def test_unknown_reaction_stops_the_run(db, owner):

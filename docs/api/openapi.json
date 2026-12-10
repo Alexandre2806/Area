@@ -103,6 +103,16 @@
           "401": {
             "description": "Not authenticated"
           },
+          "400": {
+            "description": "Invalid workflow",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidWorkflowResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -221,6 +231,16 @@
           },
           "404": {
             "description": "Workflow not found"
+          },
+          "400": {
+            "description": "Invalid workflow",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidWorkflowResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -820,6 +840,22 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "InvalidWorkflowResponse": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "InvalidWorkflowResponse"
+      },
       "LoginRequest": {
         "properties": {
           "email": {
@@ -1249,6 +1285,56 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "WorkflowError": {
+        "properties": {
+          "node": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "missing_trigger",
+              "extra_trigger",
+              "extra_condition",
+              "unexpected_branch",
+              "missing_branch",
+              "missing_reaction",
+              "unknown_action",
+              "unknown_reaction",
+              "invalid_parameter",
+              "invalid_condition",
+              "unknown_value"
+            ],
+            "title": "Code"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node",
+          "code",
+          "value"
+        ],
+        "title": "WorkflowError"
       },
       "WorkflowRequest": {
         "properties": {
