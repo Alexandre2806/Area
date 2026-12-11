@@ -154,6 +154,7 @@ select {
 .i-eye-off { --i: url('./icons/eye-off.svg'); }
 .i-globe { --i: url('./icons/globe.svg'); }
 .i-info { --i: url('./icons/info.svg'); }
+.i-loader { --i: url('./icons/loader.svg'); }
 .i-lock { --i: url('./icons/lock.svg'); }
 .i-log-out { --i: url('./icons/log-out.svg'); }
 .i-mail { --i: url('./icons/mail.svg'); }
@@ -168,6 +169,7 @@ select {
 .i-sun { --i: url('./icons/sun.svg'); }
 .i-workflow { --i: url('./icons/workflow.svg'); }
 .i-x { --i: url('./icons/x.svg'); }
+.i-x-circle { --i: url('./icons/x-circle.svg'); }
 .i-zap { --i: url('./icons/zap.svg'); }
 
 /* Mise en page */
@@ -179,6 +181,10 @@ select {
 .hstack {
   display: flex;
   align-items: center;
+}
+
+.wrap {
+  flex-wrap: wrap;
 }
 
 .grow {
@@ -201,6 +207,15 @@ select {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Icône qui tourne (chargement). */
+.spin {
+  animation: ar-spin 0.9s linear infinite;
+}
+
+@keyframes ar-spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes ar-fade {

@@ -242,6 +242,16 @@
   color: var(--warning);
 }
 
+.help.info {
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  animation: ar-up 0.4s var(--ease) both;
+}
+
+.help.info > .i {
+  color: var(--info);
+}
+
 .help-body {
   display: flex;
   flex-direction: column;
@@ -540,6 +550,14 @@
   color: var(--success);
 }
 
+.conn.pending {
+  color: var(--info);
+}
+
+.conn.fail {
+  color: var(--error);
+}
+
 /* Conseil discret pour guider l'utilisateur. */
 .coach {
   display: flex;
@@ -555,4 +573,76 @@
 
 .coach .i {
   margin-top: 1px;
+}
+
+/* Notification temporaire en bas à droite (au-dessus des onglets sur téléphone). */
+.toast-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(380px, calc(100vw - 24px));
+  padding: 12px 12px 12px 14px;
+  border-radius: 16px;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  box-shadow: var(--shadow-lg);
+  animation: ar-up 0.35s var(--ease) both;
+}
+
+.toast > .i {
+  margin-top: 2px;
+  color: #4fc88e;
+}
+
+.toast-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: 600;
+}
+
+.toast-text {
+  color: #c4c4ce;
+  font-size: 13px;
+}
+
+.toast-x {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #c4c4ce;
+  cursor: pointer;
+}
+
+.toast-x:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+@container app (max-width: 760px) {
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+  }
+
+  .toast {
+    width: 100%;
+  }
 }

@@ -18,7 +18,8 @@ export function serviceAccount(name: string): string | undefined {
 }
 
 // Textes d'un service (nom, actions, réglages) : la traduction si elle existe, sinon le texte du serveur.
-export function useServiceText(service: string) {
+export function useServiceText() {
   const { t } = useTranslation()
-  return (key: string, fallback: string) => t(`services.items.${service}.${key}`, { defaultValue: fallback })
+  return (service: string, key: string, fallback: string) =>
+    t(`services.items.${service}.${key}`, { defaultValue: fallback })
 }

@@ -121,10 +121,37 @@
     "status": {
       "none": "No connection needed",
       "on": "Connected",
-      "off": "Not connected"
+      "off": "Not connected",
+      "pending": "Connecting…",
+      "fail": "Connection not completed"
     },
     "startTitle": "Where to start?",
     "startText": "Connect the service you want to automate, in one click. The Timer works right away, with no connection.",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "disconnect": "Disconnect",
+    "cancel": "Cancel",
+    "dismiss": "Close",
+    "accountOn": "Your {{name}} account is linked to AREA.",
+    "accountOff": "Connect your {{name}} account to use this service.",
+    "disconnectNote": "Disconnecting removes AREA's access to this account. You can reconnect it at any time.",
+    "connected": "{{name}} is connected",
+    "connectedText": "It's ready for your workflows.",
+    "disconnected": "{{name}} is disconnected",
+    "pendingTitle": "Connecting to {{name}}…",
+    "pendingText": "Allow AREA in the window that just opened. This page updates by itself, then you can close the window.",
+    "problem": {
+      "blocked": "The sign-in window was blocked",
+      "unavailable": "{{name}} is not available right now",
+      "expired": "The connection to {{name}} wasn't completed",
+      "failed": "Something went wrong with {{name}}"
+    },
+    "problemHelp": {
+      "blocked": "Allow pop-ups for this site, then try again.",
+      "unavailable": "The server doesn't have access to this service yet. Try again later.",
+      "expired": "Access was not granted. Nothing was shared with AREA.",
+      "failed": "Try again in a moment."
+    },
     "items": {
       "timer": {
         "name": "Timer",
@@ -150,5 +177,8 @@
         "message": "Message text"
       }
     }
+  },
+  "toast": {
+    "close": "Close notification"
   }
 }

@@ -121,10 +121,37 @@
     "status": {
       "none": "Aucune connexion nécessaire",
       "on": "Connecté",
-      "off": "Non connecté"
+      "off": "Non connecté",
+      "pending": "Connexion en cours…",
+      "fail": "Connexion non aboutie"
     },
     "startTitle": "Par où commencer ?",
     "startText": "Connecte le service que tu veux automatiser, en un clic. Le Timer marche tout de suite, sans connexion.",
+    "connect": "Connecter",
+    "connecting": "Connexion…",
+    "disconnect": "Déconnecter",
+    "cancel": "Annuler",
+    "dismiss": "Fermer",
+    "accountOn": "Ton compte {{name}} est relié à AREA.",
+    "accountOff": "Connecte ton compte {{name}} pour utiliser ce service.",
+    "disconnectNote": "Déconnecter supprime l'accès d'AREA à ce compte. Tu pourras le reconnecter à tout moment.",
+    "connected": "{{name}} est connecté",
+    "connectedText": "Il est prêt pour tes workflows.",
+    "disconnected": "{{name}} est déconnecté",
+    "pendingTitle": "Connexion à {{name}} en cours…",
+    "pendingText": "Autorise AREA dans la fenêtre qui vient de s'ouvrir. Cette page se met à jour toute seule, tu pourras ensuite fermer la fenêtre.",
+    "problem": {
+      "blocked": "La fenêtre de connexion a été bloquée",
+      "unavailable": "{{name}} n'est pas disponible pour le moment",
+      "expired": "La connexion à {{name}} n'a pas abouti",
+      "failed": "Ça n'a pas marché avec {{name}}"
+    },
+    "problemHelp": {
+      "blocked": "Autorise les fenêtres pop-up pour ce site, puis réessaie.",
+      "unavailable": "Le serveur n'a pas encore les accès à ce service. Réessaie plus tard.",
+      "expired": "L'autorisation n'a pas été donnée. Rien n'a été partagé avec AREA.",
+      "failed": "Réessaie dans un instant."
+    },
     "items": {
       "timer": {
         "name": "Timer",
@@ -139,5 +166,8 @@
         "desc": "Publie des messages dans tes salons avec le bot AREA."
       }
     }
+  },
+  "toast": {
+    "close": "Fermer la notification"
   }
 }
