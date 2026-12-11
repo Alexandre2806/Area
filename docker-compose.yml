@@ -62,6 +62,8 @@ services:
     depends_on:
       apk:
         condition: service_completed_successfully
+      server:
+        condition: service_started
     volumes:
       - apk-data:/apk:ro
     ports:
