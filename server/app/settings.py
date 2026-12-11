@@ -21,3 +21,4 @@ DISCORD_BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "")
 HOOKS_ENABLED = os.getenv("HOOKS_ENABLED", "true") == "true"
 HOOKS_POLL_SECONDS = int(os.getenv("HOOKS_POLL_SECONDS", "20"))
 TIMEZONE = os.getenv("TIMEZONE", "Europe/Paris")
+TOKEN_ENCRYPTION_KEY = os.getenv("TOKEN_ENCRYPTION_KEY", "")

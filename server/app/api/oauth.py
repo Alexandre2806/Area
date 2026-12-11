@@ -12,7 +12,7 @@ from app.db.models import Subscription, User
 from app.db.session import get_session
 from app.oauth.providers import PROVIDERS, Provider, redirect_uri
 from app.oauth.state import create_state, use_state
-from app.oauth.tokens import OAuthError, exchange_code, find_subscription
+from app.oauth.tokens import OAuthError, delete_subscription, exchange_code
 
 router = APIRouter(prefix="/oauth", tags=["oauth"])
 logger = logging.getLogger("area.oauth")
@@ -49,10 +49,14 @@ def get_provider(service: str) -> Provider:
 def list_subscriptions(
     user: User = Depends(get_current_user), session: Session = Depends(get_session)
 ) -> list[SubscriptionInfo]:
-    query = select(Subscription).where(Subscription.user_id == user.id).order_by(Subscription.service)
+    query = (
+        select(Subscription.service, Subscription.scopes, Subscription.expires_at)
+        .where(Subscription.user_id == user.id)
+        .order_by(Subscription.service)
+    )
     return [
-        SubscriptionInfo(service=sub.service, scopes=sub.scopes, expires_at=sub.expires_at)
-        for sub in session.scalars(query)
+        SubscriptionInfo(service=row.service, scopes=row.scopes, expires_at=row.expires_at)
+        for row in session.execute(query)
     ]
 
 
@@ -113,10 +117,7 @@ def callback(
 def unsubscribe(
     service: str, user: User = Depends(get_current_user), session: Session = Depends(get_session)
 ) -> Response:
-    subscription = find_subscription(session, user.id, service)
-    if subscription is None:
+    if not delete_subscription(session, user.id, service):
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="subscription_not_found")
-    session.delete(subscription)
-    session.commit()
     logger.info("oauth unsubscribed service=%s user=%s", service, user.id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
