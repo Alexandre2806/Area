@@ -87,11 +87,13 @@ class Service:
     description: str
     actions: tuple[Action, ...] = ()
     reactions: tuple[Reaction, ...] = ()
+    oauth: str | None = None
 
     def describe(self) -> dict:
         return {
             "name": self.name,
             "description": self.description,
+            "oauth": self.oauth,
             "actions": [action.describe() for action in self.actions],
             "reactions": [reaction.describe() for reaction in self.reactions],
         }

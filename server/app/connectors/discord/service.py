@@ -7,6 +7,7 @@ from app.connectors.base import Context, Param, Reaction, Service
 from app.db.session import SessionLocal
 from app.oauth.tokens import get_access_token
 
+OAUTH_ACCOUNT = "discord"
 API_URL = "https://discord.com/api/v10"
 CHANNEL_ID_PATTERN = re.compile(r"^\d{1,20}$")
 MAX_LENGTH = 2000
@@ -64,7 +65,7 @@ class SendMessage(Reaction):
             raise ValueError(f"message is longer than {MAX_LENGTH} characters")
 
         with SessionLocal() as session:
-            user_token = get_access_token(session, context.user_id, "discord")
+            user_token = get_access_token(session, context.user_id, OAUTH_ACCOUNT)
         bot = bot_authorization()
         channel = call("GET", f"/channels/{channel_id}", bot)
         if channel.get("guild_id") not in managed_guild_ids(user_token):
@@ -72,4 +73,4 @@ class SendMessage(Reaction):
         call("POST", f"/channels/{channel_id}/messages", bot, {"content": message, "allowed_mentions": {"parse": []}})
 
 
-service = Service(name="discord", description="Discord", reactions=(SendMessage(),))
+service = Service(name="discord", description="Discord", oauth=OAUTH_ACCOUNT, reactions=(SendMessage(),))

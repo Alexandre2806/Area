@@ -28,6 +28,7 @@ class ActionInfo(ReactionInfo):
 class ServiceInfo(BaseModel):
     name: str
     description: str
+    oauth: str | None
     actions: list[ActionInfo]
     reactions: list[ReactionInfo]
 
