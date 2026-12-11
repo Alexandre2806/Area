@@ -36,6 +36,10 @@ services:
       PUBLIC_URL: http://localhost:${SERVER_PORT:-8080}
       SMTP_HOST: mail
       SMTP_PORT: 1025
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
     depends_on:
       db:
         condition: service_healthy
@@ -44,12 +48,24 @@ services:
     ports:
       - "${SERVER_PORT:-8080}:8080"
 
+  # Construit l'APK Android
+  apk:
+    build: ./mobile
+    volumes:
+      - apk-data:/apk
+
   # Client web React
   web:
     build: ./web
     restart: unless-stopped
+    depends_on:
+      apk:
+        condition: service_completed_successfully
+    volumes:
+      - apk-data:/apk:ro
     ports:
       - "${WEB_PORT:-8081}:80"
 
 volumes:
   db-data:
+  apk-data:
