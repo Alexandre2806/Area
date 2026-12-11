@@ -19,7 +19,7 @@ env:
 jobs:
   # Recopie main vers le dépôt Epitech
   epitech:
-    if: github.repository == 'Alexandre2806/area'
+    if: github.repository == 'yohandprt/area'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
