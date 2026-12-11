@@ -11,6 +11,7 @@ PORT="${PORT:-8081}"
 PID_FILE=.server.pid
 LOG_FILE=server.log
 SECRET_FILE=.jwt_secret
+TOKEN_KEY_FILE=.token_key
 
 server_running() {
     [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
@@ -69,6 +70,12 @@ start() {
         .venv/bin/python -c "import secrets; print(secrets.token_urlsafe(32))" > "$SECRET_FILE"
     fi
     export JWT_SECRET="$(cat "$SECRET_FILE")"
+    if [ -z "$TOKEN_ENCRYPTION_KEY" ]; then
+        if [ ! -f "$TOKEN_KEY_FILE" ]; then
+            .venv/bin/python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())" > "$TOKEN_KEY_FILE"
+        fi
+        export TOKEN_ENCRYPTION_KEY="$(cat "$TOKEN_KEY_FILE")"
+    fi
     export DATABASE_URL="postgresql+psycopg://area:area@localhost:$DB_PORT/area"
     export PORT
     export PUBLIC_URL="http://localhost:$PORT"
