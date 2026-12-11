@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.auth.current_user import get_current_user
 from app.db.models import User, Workflow, WorkflowNode
 from app.db.session import get_session
+from app.engine.validation import WorkflowErrorCode, find_errors
 
 router = APIRouter(tags=["workflows"], responses={401: {"description": "Not authenticated"}})
 
@@ -44,6 +45,19 @@ class EnabledRequest(BaseModel):
     enabled: bool
 
 
+class WorkflowError(BaseModel):
+    node: int | None
+    code: WorkflowErrorCode
+    value: str | None
+
+
+class InvalidWorkflowResponse(BaseModel):
+    detail: list[WorkflowError]
+
+
+INVALID_WORKFLOW = {400: {"model": InvalidWorkflowResponse, "description": "Invalid workflow"}}
+
+
 def find_workflow(session: Session, workflow_id: int, user: User) -> Workflow:
     workflow = session.scalar(select(Workflow).where(Workflow.id == workflow_id, Workflow.user_id == user.id))
     if workflow is None:
@@ -65,13 +79,21 @@ def make_nodes(nodes: list[NodeInfo]) -> list[WorkflowNode]:
     ]
 
 
-@router.post("/workflows", status_code=201)
+def check_nodes(nodes: list[WorkflowNode]) -> None:
+    errors = find_errors(nodes)
+    if errors:
+        raise HTTPException(status_code=400, detail=errors)
+
+
+@router.post("/workflows", status_code=201, responses=INVALID_WORKFLOW)
 def create_workflow(
     body: WorkflowRequest,
     user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ) -> WorkflowResponse:
-    workflow = Workflow(user_id=user.id, name=body.name, nodes=make_nodes(body.nodes))
+    nodes = make_nodes(body.nodes)
+    check_nodes(nodes)
+    workflow = Workflow(user_id=user.id, name=body.name, nodes=nodes)
     session.add(workflow)
     session.commit()
     return WorkflowResponse.model_validate(workflow)
@@ -96,7 +118,7 @@ def read_workflow(
     return WorkflowResponse.model_validate(workflow)
 
 
-@router.put("/workflows/{workflow_id}", responses=NOT_FOUND)
+@router.put("/workflows/{workflow_id}", responses=NOT_FOUND | INVALID_WORKFLOW)
 def update_workflow(
     workflow_id: int,
     body: WorkflowRequest,
@@ -104,8 +126,10 @@ def update_workflow(
     session: Session = Depends(get_session),
 ) -> WorkflowResponse:
     workflow = find_workflow(session, workflow_id, user)
+    nodes = make_nodes(body.nodes)
+    check_nodes(nodes)
     workflow.name = body.name
-    workflow.nodes = make_nodes(body.nodes)
+    workflow.nodes = nodes
     session.commit()
     return WorkflowResponse.model_validate(workflow)
 

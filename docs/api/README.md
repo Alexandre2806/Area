@@ -27,6 +27,7 @@ Les erreurs ont toujours la forme `{"detail": ...}`.
 | Code | Quand | `detail` |
 |---|---|---|
 | 400 | lien de confirmation faux ou expiré | `"invalid_confirmation_link"` |
+| 400 | workflow refusé à l'enregistrement (voir plus bas) | la liste des erreurs |
 | 400 | connexion d'un service : `state` faux, expiré ou déjà utilisé | `"invalid_oauth_state"` |
 | 400 | connexion d'un service refusée par l'utilisateur | `"oauth_denied"` |
 | 401 | pas connecté, ou token d'accès faux ou expiré | `"not_authenticated"` |
@@ -43,6 +44,39 @@ Les erreurs ont toujours la forme `{"detail": ...}`.
 | 422 | le corps de la requête est mal formé (champ manquant, mauvais type…) | la liste des champs en erreur |
 
 `detail` est un code et non une phrase : c'est au client de l'afficher dans la langue de l'utilisateur.
+
+## Workflow refusé à l'enregistrement
+
+`POST /workflows` et `PUT /workflows/{workflow_id}` vérifient le workflow avant de l'enregistrer : d'abord sa forme (les règles de `docs/architecture/workflow-model.md`), puis chaque nœud par rapport au catalogue de `GET /about.json`, puis les valeurs citées entre `{{ }}`. Chaque étape n'a lieu que si la précédente n'a trouvé aucune erreur.
+
+Un workflow refusé reçoit un 400 avec la liste de toutes ses erreurs :
+
+```json
+{
+  "detail": [
+    {"node": 0, "code": "invalid_parameter", "value": "time: must be of type time"},
+    {"node": 3, "code": "unknown_reaction", "value": "discord.send_mesage"}
+  ]
+}
+```
+
+- `node` : la position du nœud dans `nodes` (0 = le déclencheur), `null` quand l'erreur concerne tout le workflow ;
+- `code` : ce qui ne va pas, à traduire par le client (tableau ci-dessous) ;
+- `value` : le morceau fautif, à afficher tel quel ; `null` quand il n'y a rien à montrer. Il reprend ce que l'utilisateur a envoyé : il s'affiche comme du texte, jamais comme du HTML.
+
+| `code` | Exemple de `value` | Quand |
+|---|---|---|
+| `missing_trigger` | | le premier nœud n'est pas un déclencheur |
+| `extra_trigger` | | un déclencheur ailleurs qu'en première position |
+| `extra_condition` | | une deuxième condition |
+| `unexpected_branch` | | une branche sur un nœud placé avant la condition, ou dans un workflow sans condition |
+| `missing_branch` | | pas de branche sur un nœud placé après la condition |
+| `missing_reaction` | | aucune réaction dans tout le workflow |
+| `unknown_action` | `timer.daily_att` | le déclencheur n'est pas dans `GET /about.json` |
+| `unknown_reaction` | `discord.send_mesage` | la réaction n'est pas dans `GET /about.json` |
+| `invalid_parameter` | `time: required` | un paramètre manque, est en trop ou n'a pas le bon type ; `value` est le message du connecteur, en anglais |
+| `invalid_condition` | | opérateur inconnu, ou `compare_to` qui n'est pas une liste de textes |
+| `unknown_value` | `{{ trigger.wekday }}` | aucun nœud qui s'exécute avant celui-ci ne publie cette valeur |
 
 ## Mettre à jour le contrat
 

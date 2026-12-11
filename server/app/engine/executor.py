@@ -9,10 +9,17 @@ from app.connectors.base import Context
 from app.db.models import Workflow, WorkflowNode, WorkflowRun
 
 VALUE_REFERENCE = re.compile(r"\{\{\s*(\w+)\.(\w+)\s*\}\}")
+CONDITION_OPERATORS = ("is_one_of", "is_not_one_of")
 
 
 class NodeFailed(Exception):
     pass
+
+
+def reference_name(node: WorkflowNode) -> str:
+    if node.kind == "trigger":
+        return "trigger"
+    return f"node_{node.position}"
 
 
 def fill_in(value: Any, node_values: dict[str, dict]) -> Any:
@@ -77,10 +84,10 @@ def run_workflow(session: Session, workflow: Workflow, trigger_values: dict[str,
             parameters = fill_in(node.parameters, node_values)
             if node.kind == "condition":
                 chosen_branch = "yes" if condition_is_true(parameters) else "no"
-                node_values[f"node_{node.position}"] = {"result": chosen_branch}
+                node_values[reference_name(node)] = {"result": chosen_branch}
             else:
                 run_reaction(node, parameters, context)
-                node_values[f"node_{node.position}"] = {}
+                node_values[reference_name(node)] = {}
         run.status = "succeeded"
     except NodeFailed as error:
         run.status = "failed"

@@ -12,7 +12,7 @@ Un workflow est une **liste ordonnée de nœuds**. Le premier nœud est le décl
 | `parameters` | les valeurs des paramètres, par exemple `{"time": "09:00"}` |
 | `branch` | vide avant la condition ; `"yes"` ou `"no"` pour un nœud placé dans une branche de la condition |
 
-Les services, leurs actions, leurs réactions et leurs paramètres sont listés par `GET /about.json`.
+Les services, leurs actions, leurs réactions et leurs paramètres sont listés par `GET /about.json`. Le serveur refuse un nœud dont l'action ou la réaction n'est pas dans cette liste, ou dont les paramètres ne sont pas valides.
 
 ## Les règles
 
@@ -22,7 +22,7 @@ Les services, leurs actions, leurs réactions et leurs paramètres sont listés 
 - Les nœuds placés avant la condition n'ont pas de branche. Tous les nœuds placés après elle sont dans la branche `"yes"` ou `"no"`.
 - Dans une branche, les nœuds s'exécutent dans l'ordre de la liste.
 
-Si une de ces règles n'est pas respectée, le serveur refuse le workflow avec une erreur 400.
+Si une de ces règles n'est pas respectée, le serveur refuse le workflow avec une erreur 400, qui liste chaque erreur avec la position du nœud concerné (les codes sont dans `docs/api/README.md`).
 
 ## Passer des données d'un nœud à l'autre
 
@@ -33,7 +33,11 @@ Un paramètre peut contenir des valeurs produites par un nœud précédent, écr
 
 Un nœud ne peut citer que des nœuds qui se sont exécutés avant lui : le déclencheur, les nœuds avant la condition, et les nœuds précédents de sa propre branche.
 
-Les valeurs que publie chaque action sont listées dans `outputs` de `GET /about.json`. Par exemple, les déclencheurs du Timer publient `date`, `time` et `weekday`.
+Les valeurs que publie chaque action sont listées dans `outputs` de `GET /about.json`. Par exemple, les déclencheurs du Timer publient `date`, `time` et `weekday`. La condition publie `result` : `"yes"` ou `"no"`, la branche choisie. Les réactions ne publient rien.
+
+Le serveur refuse à l'enregistrement une valeur qu'aucun de ces nœuds ne publie, par exemple `{{ trigger.wekday }}`. À l'exécution, chaque `{{ }}` est remplacé par sa valeur comme du simple texte, sans jamais être exécuté.
+
+Ce qui n'a pas exactement la forme `{{ source.clé }}` n'est pas une valeur : `{{ trigger }}` ou `{{ trigger.weekday }` (accolade oubliée) restent du texte, envoyé tel quel.
 
 ## La condition
 
@@ -44,6 +48,8 @@ La condition compare une valeur à une liste :
 | `value` | la valeur à tester, en général une valeur d'un nœud précédent, par exemple `"{{ trigger.weekday }}"` |
 | `operator` | `"is_one_of"` (est dans la liste) ou `"is_not_one_of"` (n'est pas dans la liste) |
 | `compare_to` | la liste des valeurs, par exemple `["saturday", "sunday"]` |
+
+Le serveur refuse une condition avec un autre opérateur, ou dont `compare_to` n'est pas une liste de textes.
 
 ## Exemple
 
