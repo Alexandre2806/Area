@@ -1,0 +1,388 @@
+/* Composants du design system (maquette, DS-Controles et DS-Retours). */
+
+/* Logo : un point (le déclencheur) puis une flèche (la réaction). */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.logo-word {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s var(--ease), box-shadow 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 16%) inset, 0 4px 12px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-ghost {
+  color: var(--text-2);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn-icon {
+  width: 40px;
+  padding: 0;
+}
+
+.btn-icon.btn-sm {
+  width: 34px;
+}
+
+.btn:disabled {
+  background: var(--surface-2);
+  color: var(--text-3);
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Champs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 15px;
+  transition: border-color 0.15s, box-shadow 0.2s;
+}
+
+.input:hover {
+  border-color: var(--text-2);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px var(--accent-subtle);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group > .i {
+  position: absolute;
+  left: 15px;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.input-group > .input {
+  padding-left: 42px;
+}
+
+.input-group > .input:has(+ .inline-btn) {
+  padding-right: 48px;
+}
+
+.inline-btn {
+  position: absolute;
+  right: 7px;
+}
+
+/* Choix de la langue */
+.lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang > .i {
+  position: absolute;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.lang > .i-globe {
+  left: 11px;
+}
+
+.lang > .i-chevron-down {
+  right: 9px;
+}
+
+.lang select {
+  appearance: none;
+  height: 34px;
+  padding: 0 30px 0 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lang select:hover {
+  background: var(--surface-2);
+}
+
+/* Aide qui explique une erreur et propose quoi faire. */
+.help {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--error-border);
+  border-radius: 18px;
+  background: var(--error-bg);
+  animation: ar-shake 0.4s ease-out both;
+}
+
+.help > .i {
+  margin-top: 2px;
+  color: var(--error);
+}
+
+.help.warn {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+}
+
+.help.warn > .i {
+  color: var(--warning);
+}
+
+.help-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.help-body strong {
+  font-weight: 600;
+}
+
+.help-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Icône d'état, en tête d'une page système. */
+.state-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.state-icon .i {
+  width: 24px;
+  height: 24px;
+}
+
+/* Avatar : les initiales de l'adresse e-mail. */
+.avatar {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--accent-subtle-border);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--accent-subtle);
+  color: var(--accent-on-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Menu flottant */
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: ar-pop 0.18s var(--ease) both;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-item .i {
+  color: var(--text-2);
+}
+
+.menu-item:hover {
+  background: var(--surface-2);
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 4px -6px;
+  background: var(--border);
+}
+
+.menu-label {
+  padding: 6px 8px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* Choix segmenté (thème clair / sombre / système) */
+.theme-pick {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.seg {
+  display: flex;
+  gap: 2px;
+  margin: 0 4px 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.seg button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}

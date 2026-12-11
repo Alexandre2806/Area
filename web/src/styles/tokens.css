@@ -1,0 +1,80 @@
+/* Variables du design system (maquette « AREA — maquettes web », DS-Fondations).
+   Le thème sombre ne change que les valeurs, jamais les noms. */
+:root {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f2f2f5;
+  --surface-3: #eaeaef;
+  --border: #e3e3e9;
+  --border-strong: #d2d2da;
+  --border-input: #8a8a98;
+  --text: #16161d;
+  --text-2: #5b5b6b;
+  --text-3: #6b6b7a;
+  --on-accent: #ffffff;
+  --accent: #1f5bd8;
+  --accent-hover: #1a4fbf;
+  --accent-press: #1745a8;
+  --accent-text: #1a4fbf;
+  --accent-subtle: #e8f0fe;
+  --accent-subtle-border: #c9dafb;
+  --accent-on-subtle: #1846a8;
+  --success: #1a7a47;
+  --success-bg: #e8f5ee;
+  --success-border: #bfe3ce;
+  --error: #c2312f;
+  --error-bg: #fdedec;
+  --error-border: #f2c2bf;
+  --warning: #8f5200;
+  --warning-bg: #fff4e0;
+  --warning-border: #f0d59c;
+  --focus: #1f5bd8;
+  --shadow-sm: 0 1px 2px rgb(22 22 29 / 4%), 0 2px 8px rgb(22 22 29 / 4%);
+  --shadow-md: 0 2px 4px rgb(22 22 29 / 4%), 0 10px 24px rgb(22 22 29 / 8%);
+  --shadow-lg: 0 4px 8px rgb(22 22 29 / 5%), 0 20px 48px rgb(22 22 29 / 16%);
+  --accent-glow: rgb(31 91 216 / 25%);
+  --shadow-card: 0 1px 2px rgb(22 22 29 / 4%), 0 16px 40px rgb(22 22 29 / 8%);
+  --r-xs: 6px;
+  --r-sm: 12px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+[data-theme='dark'] {
+  --bg: #0f0f13;
+  --surface: #17171d;
+  --surface-2: #1e1e26;
+  --surface-3: #26262f;
+  --border: #2a2a34;
+  --border-strong: #383843;
+  --border-input: #6e6e7e;
+  --text: #ededf2;
+  --text-2: #a3a3b2;
+  --text-3: #8c8c9c;
+  --accent: #2f6fe8;
+  --accent-hover: #2a64d6;
+  --accent-press: #2459c2;
+  --accent-text: #8db6ff;
+  --accent-subtle: #18243d;
+  --accent-subtle-border: #263a63;
+  --accent-on-subtle: #a9c6ff;
+  --success: #4fc88e;
+  --success-bg: #15281f;
+  --success-border: #24513a;
+  --error: #ff7a73;
+  --error-bg: #2e1919;
+  --error-border: #5c2b29;
+  --warning: #f2b545;
+  --warning-bg: #2d2414;
+  --warning-border: #5a4520;
+  --focus: #8db6ff;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 30%), 0 10px 24px rgb(0 0 0 / 40%);
+  --shadow-lg: 0 4px 8px rgb(0 0 0 / 30%), 0 20px 48px rgb(0 0 0 / 55%);
+  --accent-glow: rgb(47 111 232 / 30%);
+  --shadow-card: var(--shadow-md);
+  color-scheme: dark;
+}
