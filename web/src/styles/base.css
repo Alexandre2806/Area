@@ -70,6 +70,13 @@ select {
   letter-spacing: -0.015em;
 }
 
+.t-h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
 .t-lead {
   font-size: 18px;
   line-height: 28px;
@@ -126,6 +133,7 @@ select {
 .i-check { --i: url('./icons/check.svg'); }
 .i-chevron-down { --i: url('./icons/chevron-down.svg'); }
 .i-chevron-up { --i: url('./icons/chevron-up.svg'); }
+.i-clock { --i: url('./icons/clock.svg'); }
 .i-compass { --i: url('./icons/compass.svg'); }
 .i-external { --i: url('./icons/external.svg'); }
 .i-eye { --i: url('./icons/eye.svg'); }
@@ -136,8 +144,10 @@ select {
 .i-log-out { --i: url('./icons/log-out.svg'); }
 .i-mail { --i: url('./icons/mail.svg'); }
 .i-mail-check { --i: url('./icons/mail-check.svg'); }
+.i-message { --i: url('./icons/message.svg'); }
 .i-monitor { --i: url('./icons/monitor.svg'); }
 .i-moon { --i: url('./icons/moon.svg'); }
+.i-plug { --i: url('./icons/plug.svg'); }
 .i-refresh { --i: url('./icons/refresh.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
 .i-sun { --i: url('./icons/sun.svg'); }

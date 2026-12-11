@@ -12,7 +12,8 @@
   },
   "nav": {
     "main": "Main navigation",
-    "workflows": "Workflows"
+    "workflows": "Workflows",
+    "services": "Services"
   },
   "account": {
     "menu": "Account menu",
@@ -95,5 +96,30 @@
     "spam": "Nothing received? Check your spam folder.",
     "resent": "Email sent again. Check your spam folder too.",
     "resendIn": "Resend possible in {{seconds}} s"
+  },
+  "services": {
+    "title": "Services",
+    "text": "Connect your accounts to use them in your workflows. You can disconnect them at any time.",
+    "list": "Available services",
+    "actions_one": "{{count}} action",
+    "actions_other": "{{count}} actions",
+    "reactions_one": "{{count}} reaction",
+    "reactions_other": "{{count}} reactions",
+    "error": "Couldn't load the services.",
+    "retry": "Try again",
+    "items": {
+      "timer": {
+        "name": "Timer",
+        "desc": "Starts a workflow at a set time or at regular intervals."
+      },
+      "gmail": {
+        "name": "Gmail",
+        "desc": "Sends emails from your Gmail address."
+      },
+      "discord": {
+        "name": "Discord",
+        "desc": "Posts messages in your channels with the AREA bot."
+      }
+    }
   }
 }

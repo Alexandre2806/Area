@@ -127,6 +127,22 @@
   gap: 24px;
 }
 
+/* En-tête de page : titre et phrase d'aide, boutons éventuels à droite. */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .page > * {
   animation: ar-up 0.5s var(--ease) both;
 }

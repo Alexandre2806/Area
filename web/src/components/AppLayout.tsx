@@ -7,7 +7,10 @@ import Logo from './Logo'
 import UserMenu from './UserMenu'
 
 // Les pages de l'application ; chaque nouvelle page s'ajoute ici et dans App.tsx.
-const PAGES = [{ to: '/', icon: 'workflow', label: 'nav.workflows' }] as const
+const PAGES = [
+  { to: '/', icon: 'workflow', label: 'nav.workflows' },
+  { to: '/services', icon: 'plug', label: 'nav.services' },
+] as const
 
 function NavLinks({ className }: { className?: string }) {
   const { t } = useTranslation()

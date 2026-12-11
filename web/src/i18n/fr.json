@@ -12,7 +12,8 @@
   },
   "nav": {
     "main": "Navigation principale",
-    "workflows": "Workflows"
+    "workflows": "Workflows",
+    "services": "Services"
   },
   "account": {
     "menu": "Menu du compte",
@@ -95,5 +96,30 @@
     "spam": "Rien reçu ? Regarde dans les indésirables.",
     "resent": "E-mail renvoyé. Regarde aussi dans les indésirables.",
     "resendIn": "Renvoi possible dans {{seconds}} s"
+  },
+  "services": {
+    "title": "Services",
+    "text": "Connecte tes comptes pour les utiliser dans tes workflows. Tu peux les déconnecter à tout moment.",
+    "list": "Services disponibles",
+    "actions_one": "{{count}} action",
+    "actions_other": "{{count}} actions",
+    "reactions_one": "{{count}} réaction",
+    "reactions_other": "{{count}} réactions",
+    "error": "Impossible de charger les services.",
+    "retry": "Réessayer",
+    "items": {
+      "timer": {
+        "name": "Timer",
+        "desc": "Déclenche un workflow à une heure fixe ou à intervalle régulier."
+      },
+      "gmail": {
+        "name": "Gmail",
+        "desc": "Envoie des mails depuis ton adresse Gmail."
+      },
+      "discord": {
+        "name": "Discord",
+        "desc": "Publie des messages dans tes salons avec le bot AREA."
+      }
+    }
   }
 }
