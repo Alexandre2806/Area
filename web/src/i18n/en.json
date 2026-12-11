@@ -2,5 +2,24 @@
   "home": "Welcome to AREA",
   "notFound": "Page not found",
   "switchLanguage": "Français",
-  "switchLanguageLabel": "Passer en français"
+  "switchLanguageLabel": "Passer en français",
+  "auth": {
+    "email": "Email address",
+    "password": "Password (at least 8 characters)",
+    "login": "Log in",
+    "loginTitle": "Log in",
+    "register": "Create an account",
+    "registerTitle": "Sign up",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "registered": "Account created. Confirm your address with the link sent by email, then log in.",
+    "errors": {
+      "invalid_credentials": "Wrong email or password.",
+      "email_not_confirmed": "Confirm your address first with the link sent by email.",
+      "email_already_registered": "An account already exists with this address.",
+      "too_many_attempts": "Too many attempts. Try again in a few minutes.",
+      "invalid_input": "Invalid email address or password.",
+      "unknown": "Something went wrong. Try again."
+    }
+  }
 }

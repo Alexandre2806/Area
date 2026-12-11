@@ -2,5 +2,24 @@
   "home": "Bienvenue sur AREA",
   "notFound": "Page introuvable",
   "switchLanguage": "English",
-  "switchLanguageLabel": "Switch to English"
+  "switchLanguageLabel": "Switch to English",
+  "auth": {
+    "email": "Adresse e-mail",
+    "password": "Mot de passe (8 caractères minimum)",
+    "login": "Se connecter",
+    "loginTitle": "Connexion",
+    "register": "Créer un compte",
+    "registerTitle": "Inscription",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Déjà un compte ?",
+    "registered": "Compte créé. Confirme ton adresse avec le lien reçu par e-mail, puis connecte-toi.",
+    "errors": {
+      "invalid_credentials": "E-mail ou mot de passe incorrect.",
+      "email_not_confirmed": "Confirme d'abord ton adresse avec le lien reçu par e-mail.",
+      "email_already_registered": "Un compte existe déjà avec cette adresse.",
+      "too_many_attempts": "Trop de tentatives. Réessaie dans quelques minutes.",
+      "invalid_input": "Adresse e-mail ou mot de passe invalide.",
+      "unknown": "Une erreur est survenue. Réessaie."
+    }
+  }
 }
