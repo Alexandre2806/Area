@@ -102,7 +102,7 @@ Justification des notes :
 
 - React échappe tout texte affiché : les données venues des services (sujet d'un mail, titre d'une issue) ne peuvent pas injecter de HTML. `dangerouslySetInnerHTML` sera interdit par une règle de lint (`react/no-danger`), bloquante en CI.
 - Les références `{{ … }}` sont du texte : le client ne les remplace ni ne les évalue, c'est le serveur qui le fait.
-- Pas de token dans `localStorage`, lisible par n'importe quel script injecté : la cible est un cookie `HttpOnly`, `Secure`, `SameSite`, posé par le serveur. **À décider avec Yohan**, qui fait l'authentification.
+- Tokens dans `localStorage` pour le MVP, car le serveur les renvoie en JSON (`/auth/login`). Un script injecté pourrait les lire : le risque reste faible tant que React échappe tout et que `react/no-danger` est bloquant, et le token d'accès expire au bout de 15 minutes. La cible reste un cookie `HttpOnly`, `Secure`, `SameSite`, posé par le serveur, **à décider avec Yohan** ; seul `web/src/api/session.ts` changerait.
 - 9 paquets de production et 0 faille connue au 01/12, puis scan à chaque PR (SEC-DEPS).
 
 ## Ce qui ferait changer d'avis
