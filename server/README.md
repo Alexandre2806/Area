@@ -10,6 +10,7 @@ Depuis le dossier `server/`, avec Python 3.12 ou plus :
 python -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 export JWT_SECRET=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
+export TOKEN_ENCRYPTION_KEY=$(python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())")
 .venv/bin/python -m app.main
 ```
 
@@ -60,6 +61,7 @@ Les tests utilisent SQLite par défaut. Pour les lancer sur PostgreSQL : `TEST_D
 | `PORT` | port d'écoute du serveur | `8080` |
 | `DATABASE_URL` | adresse PostgreSQL | `postgresql+psycopg://area:area@localhost:5432/area` |
 | `JWT_SECRET` | clé de signature des tokens, 32 caractères minimum (obligatoire) | aucune |
+| `TOKEN_ENCRYPTION_KEY` | clé AES-256-GCM des tokens Google et Discord, 32 octets en base64 (obligatoire) | aucune |
 | `ACCESS_TOKEN_MINUTES` | durée du token d'accès | `15` |
 | `REFRESH_TOKEN_DAYS` | durée du refresh token | `7` |
 | `CONFIRM_TOKEN_HOURS` | durée du lien de confirmation | `24` |

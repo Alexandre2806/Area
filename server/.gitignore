@@ -5,3 +5,4 @@ __pycache__/
 .server.pid
 server.log
 .jwt_secret
+.token_key

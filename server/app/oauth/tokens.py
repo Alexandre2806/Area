@@ -1,9 +1,10 @@
 from datetime import UTC, datetime, timedelta
 
 import httpx2
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from app.db.encryption import TokenDecryptionError
 from app.db.subscriptions import Subscription
 from app.oauth.providers import PROVIDERS, Provider, redirect_uri
 
@@ -32,8 +33,20 @@ def find_subscription(session: Session, user_id: int, service: str) -> Subscript
     return session.scalar(query)
 
 
+def delete_subscription(session: Session, user_id: int, service: str) -> bool:
+    query = delete(Subscription).where(Subscription.user_id == user_id, Subscription.service == service)
+    deleted = session.execute(query).rowcount
+    session.commit()
+    return deleted > 0
+
+
 def save_tokens(session: Session, user_id: int, provider: Provider, tokens: dict) -> Subscription:
-    subscription = find_subscription(session, user_id, provider.name)
+    try:
+        subscription = find_subscription(session, user_id, provider.name)
+    except TokenDecryptionError:
+        session.rollback()
+        delete_subscription(session, user_id, provider.name)
+        subscription = None
     if subscription is None:
         subscription = Subscription(user_id=user_id, service=provider.name)
         session.add(subscription)

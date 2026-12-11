@@ -8,6 +8,7 @@ from app import settings
 from app.api import about, auth, oauth, ping, runs, workflows
 from app.auth.tokens import get_secret
 from app.connectors import registry
+from app.db.encryption import get_key
 from app.hooks import scheduler
 
 
@@ -29,6 +30,7 @@ app.include_router(oauth.router)
 
 if __name__ == "__main__":
     get_secret()
+    get_key()
     if settings.HOOKS_ENABLED:
         scheduler.start()
     uvicorn.run(app, host="0.0.0.0", port=settings.PORT)
