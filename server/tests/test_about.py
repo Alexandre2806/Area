@@ -20,3 +20,10 @@ def test_about_json_follows_the_subject_format():
 
 def test_about_json_is_in_openapi():
     assert "/about.json" in client.get("/openapi.json").json()["paths"]
+
+
+def test_about_json_says_which_account_each_service_needs():
+    services = {service["name"]: service for service in client.get("/about.json").json()["server"]["services"]}
+    assert services["gmail"]["oauth"] == "google"
+    assert services["discord"]["oauth"] == "discord"
+    assert services["timer"]["oauth"] is None

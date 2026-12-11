@@ -22,3 +22,6 @@ HOOKS_ENABLED = os.getenv("HOOKS_ENABLED", "true") == "true"
 HOOKS_POLL_SECONDS = int(os.getenv("HOOKS_POLL_SECONDS", "20"))
 TIMEZONE = os.getenv("TIMEZONE", "Europe/Paris")
 TOKEN_ENCRYPTION_KEY = os.getenv("TOKEN_ENCRYPTION_KEY", "")
+OAUTH_RETURN_ORIGINS = (
+    os.getenv("OAUTH_RETURN_ORIGINS") or "http://localhost:8081,http://localhost:5173,area://oauth"
+).split(",")

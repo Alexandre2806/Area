@@ -3,6 +3,7 @@ from datetime import datetime
 from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,6 +12,7 @@ from app.auth.current_user import get_current_user
 from app.db.models import Subscription, User
 from app.db.session import get_session
 from app.oauth.providers import PROVIDERS, Provider, redirect_uri
+from app.oauth.return_url import is_allowed, with_result
 from app.oauth.state import create_state, use_state
 from app.oauth.tokens import OAuthError, delete_subscription, exchange_code
 
@@ -62,24 +64,39 @@ def list_subscriptions(
 
 @router.get(
     "/{service}/authorize",
-    responses={**NOT_AUTHENTICATED, **SERVICE_NOT_FOUND, 503: {"description": "Service not configured"}},
+    responses={
+        400: {"description": "return_to is not an allowed client address"},
+        **NOT_AUTHENTICATED,
+        **SERVICE_NOT_FOUND,
+        503: {"description": "Service not configured"},
+    },
 )
-def authorize(service: str, user: User = Depends(get_current_user)) -> AuthorizeResponse:
+def authorize(service: str, return_to: str = "", user: User = Depends(get_current_user)) -> AuthorizeResponse:
     provider = get_provider(service)
+    if return_to and not is_allowed(return_to):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="invalid_return_to")
     params = {
         "client_id": provider.client_id,
         "redirect_uri": redirect_uri(provider),
         "response_type": "code",
         "scope": " ".join(provider.scopes),
-        "state": create_state(user.id, provider.name),
+        "state": create_state(user.id, provider.name, return_to),
         **provider.extra_params,
     }
     return AuthorizeResponse(url=f"{provider.authorize_url}?{urlencode(params)}")
 
 
+def failed(return_to: str, service: str, code: str, status_code: int) -> RedirectResponse:
+    if not return_to:
+        raise HTTPException(status_code, detail=code)
+    return RedirectResponse(with_result(return_to, {"service": service, "error": code}), status.HTTP_302_FOUND)
+
+
 @router.get(
     "/{service}/callback",
+    response_model=ConnectedResponse,
     responses={
+        302: {"description": "Redirect to return_to with service=<service>, plus error=<code> on failure"},
         400: {"description": "Access denied or invalid state"},
         **SERVICE_NOT_FOUND,
         502: {"description": "The service refused the code"},
@@ -91,21 +108,23 @@ def callback(
     code: str = "",
     error: str = "",
     session: Session = Depends(get_session),
-) -> ConnectedResponse:
+) -> ConnectedResponse | RedirectResponse:
     provider = get_provider(service)
-    user_id = use_state(session, state, provider.name)
-    if user_id is None or session.get(User, user_id) is None:
+    used = use_state(session, state, provider.name)
+    if used is None or session.get(User, used.user_id) is None:
         logger.warning("oauth callback refused service=%s reason=invalid_state", service)
         raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="invalid_oauth_state")
     if error or not code:
-        logger.info("oauth denied service=%s user=%s", service, user_id)
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="oauth_denied")
+        logger.info("oauth denied service=%s user=%s", service, used.user_id)
+        return failed(used.return_to, service, "oauth_denied", status.HTTP_400_BAD_REQUEST)
     try:
-        exchange_code(session, user_id, provider, code)
+        exchange_code(session, used.user_id, provider, code)
     except OAuthError as failure:
-        logger.error("oauth exchange failed service=%s user=%s: %s", service, user_id, failure)
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail="oauth_exchange_failed")
-    logger.info("oauth connected service=%s user=%s", service, user_id)
+        logger.error("oauth exchange failed service=%s user=%s: %s", service, used.user_id, failure)
+        return failed(used.return_to, service, "oauth_exchange_failed", status.HTTP_502_BAD_GATEWAY)
+    logger.info("oauth connected service=%s user=%s", service, used.user_id)
+    if used.return_to:
+        return RedirectResponse(with_result(used.return_to, {"service": service}), status.HTTP_302_FOUND)
     return ConnectedResponse(service=service, status="connected")
 
 

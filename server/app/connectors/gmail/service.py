@@ -8,6 +8,7 @@ from app.connectors.base import Context, Param, Reaction, Service
 from app.db.session import SessionLocal
 from app.oauth.tokens import get_access_token
 
+OAUTH_ACCOUNT = "google"
 SEND_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -41,8 +42,8 @@ class SendMail(Reaction):
             raise ValueError(f"invalid recipient: {to}")
         raw = build_message(to, values["subject"], values["body"])
         with SessionLocal() as session:
-            token = get_access_token(session, context.user_id, "google")
+            token = get_access_token(session, context.user_id, OAUTH_ACCOUNT)
         send(token, raw)
 
 
-service = Service(name="gmail", description="Gmail", reactions=(SendMail(),))
+service = Service(name="gmail", description="Gmail", oauth=OAUTH_ACCOUNT, reactions=(SendMail(),))

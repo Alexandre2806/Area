@@ -4,6 +4,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 from fastapi.testclient import TestClient
 
+from app import settings
 from app.auth.tokens import create_access_token
 from app.db.models import Subscription, User
 from app.main import app
@@ -169,3 +170,78 @@ def test_request_tokens_handles_service_answers(monkeypatch):
         answer_with(status_code, body)
         with pytest.raises(OAuthError):
             tokens.request_tokens(provider, {"grant_type": "x"})
+
+
+WEB = "http://localhost:8081/services"
+
+
+def state_with_return(user, return_to):
+    response = client.get("/oauth/google/authorize", params={"return_to": return_to}, headers=headers(user))
+    assert response.status_code == 200
+    return parse_qs(urlparse(response.json()["url"]).query)["state"][0]
+
+
+def test_callback_redirects_to_the_client_when_connected(user, token_server):
+    state = state_with_return(user, WEB)
+    response = client.get(
+        "/oauth/google/callback", params={"state": state, "code": "good-code"}, follow_redirects=False
+    )
+    assert response.status_code == 302
+    assert response.headers["location"] == f"{WEB}?service=google"
+
+
+def test_callback_redirects_errors_to_the_client(user, token_server):
+    denied = client.get(
+        "/oauth/google/callback",
+        params={"state": state_with_return(user, WEB), "error": "access_denied"},
+        follow_redirects=False,
+    )
+    assert denied.headers["location"] == f"{WEB}?service=google&error=oauth_denied"
+    failed = client.get(
+        "/oauth/google/callback",
+        params={"state": state_with_return(user, f"{WEB}?tab=1"), "code": "bad-code"},
+        follow_redirects=False,
+    )
+    assert failed.headers["location"] == f"{WEB}?tab=1&service=google&error=oauth_exchange_failed"
+
+
+@pytest.mark.parametrize("return_to", ["http://localhost:5173/services", "area://oauth/done"])
+def test_vite_and_mobile_addresses_are_allowed_by_default(user, token_server, return_to):
+    state = state_with_return(user, return_to)
+    response = client.get(
+        "/oauth/google/callback", params={"state": state, "code": "good-code"}, follow_redirects=False
+    )
+    assert response.headers["location"] == f"{return_to}?service=google"
+
+
+def test_allowed_addresses_come_from_the_config(user, monkeypatch):
+    monkeypatch.setattr(settings, "OAUTH_RETURN_ORIGINS", ["https://area.example.com"])
+    allowed = client.get(
+        "/oauth/google/authorize", params={"return_to": "https://area.example.com/s"}, headers=headers(user)
+    )
+    refused = client.get("/oauth/google/authorize", params={"return_to": WEB}, headers=headers(user))
+    assert allowed.status_code == 200
+    assert refused.status_code == 400
+
+
+@pytest.mark.parametrize(
+    "return_to",
+    [
+        "https://evil.example.com/services",
+        "http://localhost:8081.evil.example.com/",
+        "http://localhost:5173.evil.example.com/",
+        "http://localhost:80812/",
+        "area://oauth.evil/",
+        "evil://oauth/",
+        "http://evil@localhost:8081/",
+        "https://localhost:8081/services",
+        "//localhost:8081/services",
+        "/services",
+        "javascript:alert(1)",
+        f"{WEB}#token",
+    ],
+)
+def test_return_address_outside_the_clients_is_refused(user, return_to):
+    response = client.get("/oauth/google/authorize", params={"return_to": return_to}, headers=headers(user))
+    assert response.status_code == 400
+    assert response.json() == {"detail": "invalid_return_to"}
