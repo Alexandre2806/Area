@@ -1,0 +1,265 @@
+/* Bases communes : texte, liens, focus clavier, icônes, petites aides de mise en page. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 20px;
+  font-feature-settings: 'cv11';
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Typographie */
+.t-h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.t-h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.t-h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.t-label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.t-lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-2);
+}
+
+.t-small {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.t-2 {
+  color: var(--text-2);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icônes : un masque SVG peint avec la couleur du texte. */
+.i {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: var(--i) center / contain no-repeat;
+  vertical-align: -3px;
+}
+
+.i-12 {
+  width: 12px;
+  height: 12px;
+}
+
+.i-14 {
+  width: 14px;
+  height: 14px;
+}
+
+.i-20 {
+  width: 20px;
+  height: 20px;
+}
+
+.i-alert-circle { --i: url('./icons/alert-circle.svg'); }
+.i-alert-triangle { --i: url('./icons/alert-triangle.svg'); }
+.i-arrow-right { --i: url('./icons/arrow-right.svg'); }
+.i-check { --i: url('./icons/check.svg'); }
+.i-check-circle { --i: url('./icons/check-circle.svg'); }
+.i-chevron-down { --i: url('./icons/chevron-down.svg'); }
+.i-chevron-up { --i: url('./icons/chevron-up.svg'); }
+.i-circle-dashed { --i: url('./icons/circle-dashed.svg'); }
+.i-clock { --i: url('./icons/clock.svg'); }
+.i-compass { --i: url('./icons/compass.svg'); }
+.i-external { --i: url('./icons/external.svg'); }
+.i-eye { --i: url('./icons/eye.svg'); }
+.i-eye-off { --i: url('./icons/eye-off.svg'); }
+.i-globe { --i: url('./icons/globe.svg'); }
+.i-info { --i: url('./icons/info.svg'); }
+.i-loader { --i: url('./icons/loader.svg'); }
+.i-lock { --i: url('./icons/lock.svg'); }
+.i-log-out { --i: url('./icons/log-out.svg'); }
+.i-mail { --i: url('./icons/mail.svg'); }
+.i-mail-check { --i: url('./icons/mail-check.svg'); }
+.i-message { --i: url('./icons/message.svg'); }
+.i-monitor { --i: url('./icons/monitor.svg'); }
+.i-moon { --i: url('./icons/moon.svg'); }
+.i-play { --i: url('./icons/play.svg'); }
+.i-plug { --i: url('./icons/plug.svg'); }
+.i-refresh { --i: url('./icons/refresh.svg'); }
+.i-server { --i: url('./icons/server.svg'); }
+.i-sun { --i: url('./icons/sun.svg'); }
+.i-workflow { --i: url('./icons/workflow.svg'); }
+.i-x { --i: url('./icons/x.svg'); }
+.i-x-circle { --i: url('./icons/x-circle.svg'); }
+.i-zap { --i: url('./icons/zap.svg'); }
+
+/* Mise en page */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.hstack {
+  display: flex;
+  align-items: center;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.g4 { gap: 4px; }
+.g8 { gap: 8px; }
+.g12 { gap: 12px; }
+.g16 { gap: 16px; }
+
+/* Apparition douce des blocs d'une page. */
+@keyframes ar-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Icône qui tourne (chargement). */
+.spin {
+  animation: ar-spin 0.9s linear infinite;
+}
+
+@keyframes ar-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ar-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ar-slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes ar-shake {
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes ar-halo {
+  0%,
+  100% { box-shadow: 0 0 0 4px var(--accent-subtle); }
+  50% { box-shadow: 0 0 0 8px var(--accent-subtle); }
+}
+
+@keyframes ar-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* « Réduire les animations » du système : tout passe à 0. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,45 @@
+/* Page Services : une carte par service. */
+.svc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s;
+}
+
+.svc-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* Haut de la carte : l'icône du service à gauche, son état de connexion à droite. */
+.svc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Une action ou une réaction dans le tiroir de détail. */
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.cap-title .i {
+  color: var(--accent-text);
+}
+
+/* Dans le tiroir : l'état du compte et le bouton pour le connecter ou le déconnecter. */
+.cap-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-2);
+}

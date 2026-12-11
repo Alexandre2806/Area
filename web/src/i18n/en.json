@@ -1,26 +1,184 @@
 {
-  "home": "Welcome to AREA",
-  "notFound": "Page not found",
-  "switchLanguage": "Français",
-  "switchLanguageLabel": "Passer en français",
+  "language": "Language",
+  "home": {
+    "title": "Welcome to AREA",
+    "text": "Your workflows will show up here: “when this happens, do that”."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The link may be wrong, or the page has moved.",
+    "back": "Back to my workflows",
+    "code": "Error 404"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "workflows": "Workflows",
+    "services": "Services"
+  },
+  "account": {
+    "menu": "Account menu",
+    "signedInAs": "Signed in as"
+  },
+  "theme": {
+    "title": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "steps": {
+    "title": "Steps to get started",
+    "account": "Your account",
+    "confirm": "Confirm your email",
+    "service": "Connect a service",
+    "workflow": "First workflow",
+    "mobile": "Step {{n}} of {{total}} · {{label}}"
+  },
   "auth": {
-    "email": "Email address",
-    "password": "Password (at least 8 characters)",
+    "email": "Your email address",
+    "emailHint": "We'll send a link there to check it's really you.",
+    "password": "Your password",
+    "choosePassword": "Choose a password",
+    "showPassword": "Show password",
     "login": "Log in",
-    "loginTitle": "Log in",
+    "loginTitle": "Welcome back",
+    "loginSub": "Your workflows kept running while you were away.",
     "register": "Create an account",
-    "registerTitle": "Sign up",
+    "registerGuided": "Create one in 4 guided steps",
+    "registerTitle": "Create your account",
+    "registerSub": "Then we'll guide you to your first workflow: “when this happens, do that”.",
+    "registerCta": "Create my account",
     "noAccount": "No account yet?",
     "haveAccount": "Already have an account?",
-    "registered": "Account created. Confirm your address with the link sent by email, then log in.",
+    "perks": {
+      "title": "With AREA",
+      "noCode": "No code",
+      "alwaysOn": "Runs even when the site is closed"
+    },
+    "length": "Length",
+    "longEnough": "Long enough",
+    "tooShort": "Too short",
+    "ruleLength": "At least 8 characters",
+    "ruleLengthLeft": "At least 8 characters ({{count}} more)",
+    "nextEmail": "Right after: you get an email to confirm your address.",
+    "safe": "Your password is never stored in plain text.",
+    "retryIn": "Try again in {{minutes}} min",
+    "loginWithEmail": "Log in with this address",
+    "otherEmail": "Use another address",
+    "resend": "Resend the email",
     "logout": "Log out",
     "errors": {
       "invalid_credentials": "Wrong email or password.",
-      "email_not_confirmed": "Confirm your address first with the link sent by email.",
-      "email_already_registered": "An account already exists with this address.",
-      "too_many_attempts": "Too many attempts. Try again in a few minutes.",
+      "email_not_confirmed": "You still need to confirm your address.",
+      "email_already_registered": "This address already has an AREA account.",
+      "too_many_attempts": "We paused logging in, for safety.",
       "invalid_input": "Invalid email address or password.",
-      "unknown": "Something went wrong. Try again."
+      "unknown": "Something went wrong."
+    },
+    "help": {
+      "invalid_credentials": "Check the address and the capital letters of your password.",
+      "email_not_confirmed": "Click the link sent to {{email}}. Can't find it?",
+      "email_already_registered": "No need to create another one: log in, your workflows are waiting.",
+      "too_many_attempts": "Too many attempts in a row. You can try again in {{minutes}} min.",
+      "invalid_input": "Check the email address, and that the password has at least 8 characters.",
+      "unknown": "Try again in a moment."
     }
+  },
+  "verify": {
+    "title": "One click left: check your inbox",
+    "sub": "We just sent an email to this address:",
+    "fix": "Change",
+    "todoTitle": "What to do",
+    "todo1": "Open your inbox",
+    "todo2": "Click the confirmation link in the AREA email",
+    "todo3": "Come back here, ready to log in",
+    "gmail": "Open Gmail",
+    "outlook": "Open Outlook",
+    "spam": "Nothing received? Check your spam folder.",
+    "resent": "Email sent again. Check your spam folder too.",
+    "resendIn": "Resend possible in {{seconds}} s"
+  },
+  "services": {
+    "title": "Services",
+    "text": "Connect your accounts to use them in your workflows. You can disconnect them at any time.",
+    "list": "Available services",
+    "actions_one": "{{count}} action",
+    "actions_other": "{{count}} actions",
+    "reactions_one": "{{count}} reaction",
+    "reactions_other": "{{count}} reactions",
+    "error": "Couldn't load the services.",
+    "retry": "Try again",
+    "actionsTitle": "Actions",
+    "reactionsTitle": "Reactions",
+    "params": "Settings:",
+    "outputs": "Provides:",
+    "detail": "See details",
+    "close": "Close details",
+    "output": {
+      "date": "Date",
+      "time": "Time",
+      "weekday": "Day of the week"
+    },
+    "status": {
+      "none": "No connection needed",
+      "on": "Connected",
+      "off": "Not connected",
+      "pending": "Connecting…",
+      "fail": "Connection not completed"
+    },
+    "startTitle": "Where to start?",
+    "startText": "Connect the service you want to automate, in one click. The Timer works right away, with no connection.",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "disconnect": "Disconnect",
+    "cancel": "Cancel",
+    "dismiss": "Close",
+    "accountOn": "Your {{name}} account is linked to AREA.",
+    "accountOff": "Connect your {{name}} account to use this service.",
+    "disconnectNote": "Disconnecting removes AREA's access to this account. You can reconnect it at any time.",
+    "connected": "{{name}} is connected",
+    "connectedText": "It's ready for your workflows.",
+    "disconnected": "{{name}} is disconnected",
+    "pendingTitle": "Connecting to {{name}}…",
+    "pendingText": "Allow AREA in the window that just opened. This page updates by itself, then you can close the window.",
+    "problem": {
+      "blocked": "The sign-in window was blocked",
+      "unavailable": "{{name}} is not available right now",
+      "expired": "The connection to {{name}} wasn't completed",
+      "failed": "Something went wrong with {{name}}"
+    },
+    "problemHelp": {
+      "blocked": "Allow pop-ups for this site, then try again.",
+      "unavailable": "The server doesn't have access to this service yet. Try again later.",
+      "expired": "Access was not granted. Nothing was shared with AREA.",
+      "failed": "Try again in a moment."
+    },
+    "items": {
+      "timer": {
+        "name": "Timer",
+        "desc": "Starts a workflow at a set time or at regular intervals.",
+        "every_n_minutes": "Runs every N minutes",
+        "daily_at": "Runs every day at the given time",
+        "minutes": "Interval in minutes, from 1 to 1440",
+        "time": "Time as HH:MM"
+      },
+      "gmail": {
+        "name": "Gmail",
+        "desc": "Sends emails from your Gmail address.",
+        "send_mail": "Sends an email from the user's Gmail account",
+        "to": "Recipient address",
+        "subject": "Subject",
+        "body": "Email text"
+      },
+      "discord": {
+        "name": "Discord",
+        "desc": "Posts messages in your channels with the AREA bot.",
+        "send_message": "Posts a message in a channel with the AREA bot",
+        "channel_id": "Discord channel ID",
+        "message": "Message text"
+      }
+    }
+  },
+  "toast": {
+    "close": "Close notification"
   }
 }

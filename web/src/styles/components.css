@@ -1,0 +1,648 @@
+/* Composants du design system (maquette, DS-Controles et DS-Retours). */
+
+/* Logo : un point (le déclencheur) puis une flèche (la réaction). */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.logo-word {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s var(--ease), box-shadow 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 16%) inset, 0 4px 12px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-ghost {
+  color: var(--text-2);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn-icon {
+  width: 40px;
+  padding: 0;
+}
+
+.btn-icon.btn-sm {
+  width: 34px;
+}
+
+.btn:disabled {
+  background: var(--surface-2);
+  color: var(--text-3);
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Champs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 15px;
+  transition: border-color 0.15s, box-shadow 0.2s;
+}
+
+.input:hover {
+  border-color: var(--text-2);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px var(--accent-subtle);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group > .i {
+  position: absolute;
+  left: 15px;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.input-group > .input {
+  padding-left: 42px;
+}
+
+.input-group > .input:has(+ .inline-btn) {
+  padding-right: 48px;
+}
+
+.inline-btn {
+  position: absolute;
+  right: 7px;
+}
+
+/* Choix de la langue */
+.lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang > .i {
+  position: absolute;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.lang > .i-globe {
+  left: 11px;
+}
+
+.lang > .i-chevron-down {
+  right: 9px;
+}
+
+.lang select {
+  appearance: none;
+  height: 34px;
+  padding: 0 30px 0 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lang select:hover {
+  background: var(--surface-2);
+}
+
+/* Aide qui explique une erreur et propose quoi faire. */
+.help {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--error-border);
+  border-radius: 18px;
+  background: var(--error-bg);
+  animation: ar-shake 0.4s ease-out both;
+}
+
+.help > .i {
+  margin-top: 2px;
+  color: var(--error);
+}
+
+.help.warn {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+}
+
+.help.warn > .i {
+  color: var(--warning);
+}
+
+.help.info {
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  animation: ar-up 0.4s var(--ease) both;
+}
+
+.help.info > .i {
+  color: var(--info);
+}
+
+.help-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.help-body strong {
+  font-weight: 600;
+}
+
+.help-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Icône d'état, en tête d'une page système. */
+.state-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.state-icon .i {
+  width: 24px;
+  height: 24px;
+}
+
+/* Avatar : les initiales de l'adresse e-mail. */
+.avatar {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--accent-subtle-border);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--accent-subtle);
+  color: var(--accent-on-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Menu flottant */
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: ar-pop 0.18s var(--ease) both;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-item .i {
+  color: var(--text-2);
+}
+
+.menu-item:hover {
+  background: var(--surface-2);
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 4px -6px;
+  background: var(--border);
+}
+
+.menu-label {
+  padding: 6px 8px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* Choix segmenté (thème clair / sombre / système) */
+.theme-pick {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.seg {
+  display: flex;
+  gap: 2px;
+  margin: 0 4px 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.seg button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Carte : un bloc blanc posé sur le fond. */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Grille de cartes : autant de colonnes que la largeur le permet. */
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.grid-auto > * {
+  animation: ar-up 0.5s var(--ease) both;
+}
+
+.grid-auto > :nth-child(2) { animation-delay: 0.06s; }
+.grid-auto > :nth-child(3) { animation-delay: 0.12s; }
+.grid-auto > :nth-child(n + 4) { animation-delay: 0.18s; }
+
+/* Pastille d'un service (son icône dans un carré arrondi). */
+.svc {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.svc .i {
+  width: 20px;
+  height: 20px;
+}
+
+/* Petite étiquette neutre, par ex. une donnée fournie par une action. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Nombre dans une pastille ronde, à côté d'un titre. */
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Ligne « Réglages : … » ou « Fournit : … » suivie d'étiquettes. */
+.provides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+
+.provides-label {
+  margin-right: 2px;
+  color: var(--text-2);
+}
+
+/* Tiroir : un panneau qui glisse depuis la droite, au-dessus d'un voile sombre. */
+.drawer {
+  inset: 0 0 0 auto;
+  width: min(480px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 24px 0 0 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  animation: ar-slide 0.3s var(--ease) both;
+}
+
+.drawer::backdrop {
+  background: var(--scrim);
+  animation: ar-fade 0.2s ease both;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .drawer {
+    border-radius: 0;
+  }
+}
+
+/* État de connexion d'un service : icône et texte de la même couleur. */
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.conn .i {
+  width: 14px;
+  height: 14px;
+}
+
+.conn.on {
+  color: var(--success);
+}
+
+.conn.pending {
+  color: var(--info);
+}
+
+.conn.fail {
+  color: var(--error);
+}
+
+/* Conseil discret pour guider l'utilisateur. */
+.coach {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--accent-subtle);
+  color: var(--accent-on-subtle);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.coach .i {
+  margin-top: 1px;
+}
+
+/* Notification temporaire en bas à droite (au-dessus des onglets sur téléphone). */
+.toast-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(380px, calc(100vw - 24px));
+  padding: 12px 12px 12px 14px;
+  border-radius: 16px;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  box-shadow: var(--shadow-lg);
+  animation: ar-up 0.35s var(--ease) both;
+}
+
+.toast > .i {
+  margin-top: 2px;
+  color: #4fc88e;
+}
+
+.toast-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: 600;
+}
+
+.toast-text {
+  color: #c4c4ce;
+  font-size: 13px;
+}
+
+.toast-x {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #c4c4ce;
+  cursor: pointer;
+}
+
+.toast-x:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+@container app (max-width: 760px) {
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+  }
+
+  .toast {
+    width: 100%;
+  }
+}
