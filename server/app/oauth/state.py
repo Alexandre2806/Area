@@ -1,4 +1,5 @@
 import secrets
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 import jwt
@@ -12,12 +13,19 @@ from app.db.events import SeenEvent
 USED_STATES = "oauth_state"
 
 
-def create_state(user_id: int, service: str) -> str:
+@dataclass(frozen=True)
+class UsedState:
+    user_id: int
+    return_to: str
+
+
+def create_state(user_id: int, service: str, return_to: str = "") -> str:
     now = datetime.now(UTC)
     payload = {
         "sub": str(user_id),
         "type": "oauth_state",
         "service": service,
+        "return_to": return_to,
         "nonce": secrets.token_urlsafe(16),
         "iat": now,
         "exp": now + timedelta(minutes=settings.OAUTH_STATE_MINUTES),
@@ -25,7 +33,7 @@ def create_state(user_id: int, service: str) -> str:
     return jwt.encode(payload, get_secret(), algorithm=ALGORITHM)
 
 
-def use_state(session: Session, state: str, service: str) -> int | None:
+def use_state(session: Session, state: str, service: str) -> UsedState | None:
     required = ["sub", "type", "service", "nonce", "exp"]
     try:
         payload = jwt.decode(state, get_secret(), algorithms=[ALGORITHM], options={"require": required})
@@ -39,4 +47,4 @@ def use_state(session: Session, state: str, service: str) -> int | None:
     except IntegrityError:
         session.rollback()
         return None
-    return int(payload["sub"])
+    return UsedState(user_id=int(payload["sub"]), return_to=payload.get("return_to", ""))

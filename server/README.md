@@ -72,6 +72,7 @@ Les tests utilisent SQLite par défaut. Pour les lancer sur PostgreSQL : `TEST_D
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | app OAuth Google | aucune (service désactivé) |
 | `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | app OAuth Discord | aucune (service désactivé) |
 | `DISCORD_BOT_TOKEN` | token du bot Discord (réactions Discord) | aucune |
+| `OAUTH_RETURN_ORIGINS` | origines exactes où le callback OAuth peut renvoyer, séparées par des virgules | `http://localhost:8081,http://localhost:5173,area://oauth` |
 | `OAUTH_STATE_MINUTES` | durée du `state` OAuth | `10` |
 | `HOOKS_ENABLED` | lance les hooks avec le serveur (`true` / `false`) | `true` |
 | `HOOKS_POLL_SECONDS` | intervalle entre deux passages des hooks, moins de 60 pour le Timer | `20` |
