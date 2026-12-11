@@ -29,6 +29,7 @@ Les erreurs ont toujours la forme `{"detail": ...}`.
 | 400 | lien de confirmation faux ou expiré | `"invalid_confirmation_link"` |
 | 400 | workflow refusé à l'enregistrement (voir plus bas) | la liste des erreurs |
 | 400 | connexion d'un service : `state` faux, expiré ou déjà utilisé | `"invalid_oauth_state"` |
+| 400 | connexion d'un service : `return_to` hors des adresses autorisées | `"invalid_return_to"` |
 | 400 | connexion d'un service refusée par l'utilisateur | `"oauth_denied"` |
 | 401 | pas connecté, ou token d'accès faux ou expiré | `"not_authenticated"` |
 | 401 | mauvais email ou mot de passe | `"invalid_credentials"` |
@@ -105,6 +106,16 @@ Une exécution a le statut `"succeeded"` ou `"failed"`. En cas d'échec, `error`
 
 ## Connecter un service (Google, Discord)
 
-1. `GET /oauth/{service}/authorize` (connecté) répond `{"url"}` : ouvrir cette adresse dans le navigateur.
-2. L'utilisateur accepte chez le service, qui renvoie vers `GET /oauth/{service}/callback`. Le serveur garde les tokens et répond `{"service", "status": "connected"}`.
-3. `GET /oauth/subscriptions` liste les services connectés. `DELETE /oauth/{service}` en déconnecte un.
+1. Dans `GET /about.json`, le champ `oauth` de chaque service donne le compte à connecter (`gmail` → `"google"`, `discord` → `"discord"`, `timer` → `null`).
+2. `GET /oauth/{compte}/authorize?return_to=<adresse du client>` (connecté) répond `{"url"}` : ouvrir cette adresse dans le navigateur. `return_to` doit avoir une origine (schéma, hôte, port) exactement listée dans `OAUTH_RETURN_ORIGINS` : par défaut `http://localhost:8081`, `http://localhost:5173` et `area://oauth`.
+3. L'utilisateur accepte chez le service, qui renvoie vers `GET /oauth/{compte}/callback`. Le serveur garde les tokens puis redirige vers `return_to`, toujours avec `service`, et avec `error` seulement en cas d'échec. Le client recharge ensuite `GET /oauth/subscriptions` pour connaître l'état réel :
+
+| Résultat | Redirection |
+|---|---|
+| connecté | `return_to?service=google` |
+| refusé par l'utilisateur | `return_to?service=google&error=oauth_denied` |
+| code refusé par le service | `return_to?service=google&error=oauth_exchange_failed` |
+
+Sans `return_to`, le callback répond en JSON (`{"service", "status": "connected"}` ou une erreur), utile depuis `/docs`.
+
+4. `GET /oauth/subscriptions` liste les comptes connectés. `DELETE /oauth/{compte}` en déconnecte un.
