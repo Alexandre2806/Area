@@ -59,6 +59,12 @@ start() {
     start_database
     start_mailpit
 
+    if [ -f ../.env ]; then
+        set -a
+        . ../.env
+        set +a
+    fi
+
     if [ ! -f "$SECRET_FILE" ]; then
         .venv/bin/python -c "import secrets; print(secrets.token_urlsafe(32))" > "$SECRET_FILE"
     fi

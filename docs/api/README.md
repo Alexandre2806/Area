@@ -27,13 +27,19 @@ Les erreurs ont toujours la forme `{"detail": ...}`.
 | Code | Quand | `detail` |
 |---|---|---|
 | 400 | lien de confirmation faux ou expiré | `"invalid_confirmation_link"` |
+| 400 | connexion d'un service : `state` faux, expiré ou déjà utilisé | `"invalid_oauth_state"` |
+| 400 | connexion d'un service refusée par l'utilisateur | `"oauth_denied"` |
 | 401 | pas connecté, ou token d'accès faux ou expiré | `"not_authenticated"` |
 | 401 | mauvais email ou mot de passe | `"invalid_credentials"` |
 | 401 | refresh token faux ou expiré | `"invalid_refresh_token"` |
 | 403 | email pas encore confirmé | `"email_not_confirmed"` |
 | 404 | le workflow n'existe pas, ou il appartient à un autre utilisateur | `"workflow_not_found"` |
+| 404 | service inconnu | `"service_not_found"` |
+| 404 | désabonnement d'un service pas connecté | `"subscription_not_found"` |
 | 409 | email déjà inscrit | `"email_already_registered"` |
 | 429 | trop de tentatives (en-tête `Retry-After` en secondes) | `"too_many_attempts"` |
+| 502 | le service a refusé l'échange du code | `"oauth_exchange_failed"` |
+| 503 | service pas configuré sur le serveur (identifiants OAuth absents) | `"service_not_configured"` |
 | 422 | le corps de la requête est mal formé (champ manquant, mauvais type…) | la liste des champs en erreur |
 
 `detail` est un code et non une phrase : c'est au client de l'afficher dans la langue de l'utilisateur.
@@ -62,3 +68,9 @@ Une exécution a le statut `"succeeded"` ou `"failed"`. En cas d'échec, `error`
 3. `POST /auth/login` répond `{"access_token", "refresh_token", "token_type"}`.
 4. Chaque route protégée attend l'en-tête `Authorization: Bearer <access_token>`.
 5. Le token d'accès dure 15 min. `POST /auth/refresh` avec `{"refresh_token"}` en donne un nouveau.
+
+## Connecter un service (Google, Discord)
+
+1. `GET /oauth/{service}/authorize` (connecté) répond `{"url"}` : ouvrir cette adresse dans le navigateur.
+2. L'utilisateur accepte chez le service, qui renvoie vers `GET /oauth/{service}/callback`. Le serveur garde les tokens et répond `{"service", "status": "connected"}`.
+3. `GET /oauth/subscriptions` liste les services connectés. `DELETE /oauth/{service}` en déconnecte un.

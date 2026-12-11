@@ -2,6 +2,10 @@ import os
 import tempfile
 
 os.environ["JWT_SECRET"] = "test-secret-with-at-least-32-characters"
+os.environ["GOOGLE_CLIENT_ID"] = "test-google-id"
+os.environ["GOOGLE_CLIENT_SECRET"] = "test-google-secret"
+os.environ["DISCORD_CLIENT_ID"] = ""
+os.environ["DISCORD_CLIENT_SECRET"] = ""
 os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", f"sqlite:///{tempfile.mkdtemp()}/test.db")
 
 import pytest
