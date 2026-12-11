@@ -28,10 +28,10 @@ PROVIDERS = {
         name="discord",
         authorize_url="https://discord.com/oauth2/authorize",
         token_url="https://discord.com/api/oauth2/token",
-        scopes=("identify", "guilds"),
+        scopes=("identify", "guilds", "bot"),
         client_id=settings.DISCORD_CLIENT_ID,
         client_secret=settings.DISCORD_CLIENT_SECRET,
-        extra_params={},
+        extra_params={"permissions": "3072"},
     ),
 }
 
