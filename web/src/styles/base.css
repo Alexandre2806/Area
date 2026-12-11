@@ -77,6 +77,18 @@ select {
   letter-spacing: -0.005em;
 }
 
+.t-h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.t-label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
 .t-lead {
   font-size: 18px;
   line-height: 28px;
@@ -147,6 +159,7 @@ select {
 .i-message { --i: url('./icons/message.svg'); }
 .i-monitor { --i: url('./icons/monitor.svg'); }
 .i-moon { --i: url('./icons/moon.svg'); }
+.i-play { --i: url('./icons/play.svg'); }
 .i-plug { --i: url('./icons/plug.svg'); }
 .i-refresh { --i: url('./icons/refresh.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
@@ -166,6 +179,11 @@ select {
   align-items: center;
 }
 
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
 .g4 { gap: 4px; }
 .g8 { gap: 8px; }
 .g12 { gap: 12px; }
@@ -180,6 +198,17 @@ select {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes ar-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ar-slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
 }
 

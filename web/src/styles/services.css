@@ -13,6 +13,16 @@
   box-shadow: var(--shadow-md);
 }
 
-.svc-card .grow {
-  flex: 1;
+/* Une action ou une réaction dans le tiroir de détail. */
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.cap-title .i {
+  color: var(--accent-text);
 }

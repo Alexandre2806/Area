@@ -107,6 +107,17 @@
     "reactions_other": "{{count}} réactions",
     "error": "Impossible de charger les services.",
     "retry": "Réessayer",
+    "actionsTitle": "Actions",
+    "reactionsTitle": "Réactions",
+    "params": "Réglages :",
+    "outputs": "Fournit :",
+    "detail": "Voir le détail",
+    "close": "Fermer le détail",
+    "output": {
+      "date": "Date",
+      "time": "Heure",
+      "weekday": "Jour de la semaine"
+    },
     "items": {
       "timer": {
         "name": "Timer",

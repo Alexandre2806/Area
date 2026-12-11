@@ -107,18 +107,40 @@
     "reactions_other": "{{count}} reactions",
     "error": "Couldn't load the services.",
     "retry": "Try again",
+    "actionsTitle": "Actions",
+    "reactionsTitle": "Reactions",
+    "params": "Settings:",
+    "outputs": "Provides:",
+    "detail": "See details",
+    "close": "Close details",
+    "output": {
+      "date": "Date",
+      "time": "Time",
+      "weekday": "Day of the week"
+    },
     "items": {
       "timer": {
         "name": "Timer",
-        "desc": "Starts a workflow at a set time or at regular intervals."
+        "desc": "Starts a workflow at a set time or at regular intervals.",
+        "every_n_minutes": "Runs every N minutes",
+        "daily_at": "Runs every day at the given time",
+        "minutes": "Interval in minutes, from 1 to 1440",
+        "time": "Time as HH:MM"
       },
       "gmail": {
         "name": "Gmail",
-        "desc": "Sends emails from your Gmail address."
+        "desc": "Sends emails from your Gmail address.",
+        "send_mail": "Sends an email from the user's Gmail account",
+        "to": "Recipient address",
+        "subject": "Subject",
+        "body": "Email text"
       },
       "discord": {
         "name": "Discord",
-        "desc": "Posts messages in your channels with the AREA bot."
+        "desc": "Posts messages in your channels with the AREA bot.",
+        "send_message": "Posts a message in a channel with the AREA bot",
+        "channel_id": "Discord channel ID",
+        "message": "Message text"
       }
     }
   }

@@ -32,6 +32,7 @@
   --shadow-sm: 0 1px 2px rgb(22 22 29 / 4%), 0 2px 8px rgb(22 22 29 / 4%);
   --shadow-md: 0 2px 4px rgb(22 22 29 / 4%), 0 10px 24px rgb(22 22 29 / 8%);
   --shadow-lg: 0 4px 8px rgb(22 22 29 / 5%), 0 20px 48px rgb(22 22 29 / 16%);
+  --scrim: rgb(22 22 29 / 44%);
   --accent-glow: rgb(31 91 216 / 25%);
   --shadow-card: 0 1px 2px rgb(22 22 29 / 4%), 0 16px 40px rgb(22 22 29 / 8%);
   --r-xs: 6px;
@@ -74,6 +75,7 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
   --shadow-md: 0 2px 4px rgb(0 0 0 / 30%), 0 10px 24px rgb(0 0 0 / 40%);
   --shadow-lg: 0 4px 8px rgb(0 0 0 / 30%), 0 20px 48px rgb(0 0 0 / 55%);
+  --scrim: rgb(0 0 0 / 60%);
   --accent-glow: rgb(47 111 232 / 30%);
   --shadow-card: var(--shadow-md);
   color-scheme: dark;

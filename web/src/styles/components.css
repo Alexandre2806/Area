@@ -427,3 +427,94 @@
   width: 20px;
   height: 20px;
 }
+
+/* Petite étiquette neutre, par ex. une donnée fournie par une action. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Nombre dans une pastille ronde, à côté d'un titre. */
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Ligne « Réglages : … » ou « Fournit : … » suivie d'étiquettes. */
+.provides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+
+.provides-label {
+  margin-right: 2px;
+  color: var(--text-2);
+}
+
+/* Tiroir : un panneau qui glisse depuis la droite, au-dessus d'un voile sombre. */
+.drawer {
+  inset: 0 0 0 auto;
+  width: min(480px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 24px 0 0 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  animation: ar-slide 0.3s var(--ease) both;
+}
+
+.drawer::backdrop {
+  background: var(--scrim);
+  animation: ar-fade 0.2s ease both;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .drawer {
+    border-radius: 0;
+  }
+}
