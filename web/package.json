@@ -6,10 +6,12 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "oxlint --deny-warnings"
+    "lint": "oxlint --deny-warnings",
+    "api": "npx -y openapi-typescript@7 ../docs/api/openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
     "i18next": "^27.2.11",
+    "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
