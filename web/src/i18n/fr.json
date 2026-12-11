@@ -1,26 +1,99 @@
 {
-  "home": "Bienvenue sur AREA",
-  "notFound": "Page introuvable",
-  "switchLanguage": "English",
-  "switchLanguageLabel": "Switch to English",
+  "language": "Langue",
+  "home": {
+    "title": "Bienvenue sur AREA",
+    "text": "Tes workflows apparaîtront ici : « quand il se passe ça, fais ça »."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Le lien est peut-être incorrect, ou la page a été déplacée.",
+    "back": "Retour à mes workflows",
+    "code": "Erreur 404"
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "workflows": "Workflows"
+  },
+  "account": {
+    "menu": "Menu du compte",
+    "signedInAs": "Connecté en tant que"
+  },
+  "theme": {
+    "title": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "steps": {
+    "title": "Étapes pour démarrer",
+    "account": "Ton compte",
+    "confirm": "Confirme ton e-mail",
+    "service": "Connecte un service",
+    "workflow": "Premier workflow",
+    "mobile": "Étape {{n}} sur {{total}} · {{label}}"
+  },
   "auth": {
-    "email": "Adresse e-mail",
-    "password": "Mot de passe (8 caractères minimum)",
+    "email": "Ton adresse e-mail",
+    "emailHint": "On y enverra un lien pour confirmer que c'est bien toi.",
+    "password": "Ton mot de passe",
+    "choosePassword": "Choisis un mot de passe",
+    "showPassword": "Afficher le mot de passe",
     "login": "Se connecter",
-    "loginTitle": "Connexion",
+    "loginTitle": "Content de te revoir",
+    "loginSub": "Tes workflows ont continué de tourner pendant ton absence.",
     "register": "Créer un compte",
-    "registerTitle": "Inscription",
+    "registerGuided": "Crée-le en 4 étapes guidées",
+    "registerTitle": "Crée ton compte",
+    "registerSub": "Ensuite, on te guide jusqu'à ton premier workflow : « quand il se passe ça, fais ça ».",
+    "registerCta": "Créer mon compte",
     "noAccount": "Pas encore de compte ?",
     "haveAccount": "Déjà un compte ?",
-    "registered": "Compte créé. Confirme ton adresse avec le lien reçu par e-mail, puis connecte-toi.",
+    "perks": {
+      "title": "Avec AREA",
+      "noCode": "Sans code",
+      "alwaysOn": "Tourne même site fermé"
+    },
+    "length": "Longueur",
+    "longEnough": "Assez long",
+    "tooShort": "Trop court",
+    "ruleLength": "Au moins 8 caractères",
+    "ruleLengthLeft": "Au moins 8 caractères (encore {{count}})",
+    "nextEmail": "Juste après : tu reçois un e-mail pour confirmer ton adresse.",
+    "safe": "Ton mot de passe n'est jamais stocké en clair.",
+    "retryIn": "Réessayer dans {{minutes}} min",
+    "loginWithEmail": "Me connecter avec cette adresse",
+    "otherEmail": "Utiliser une autre adresse",
+    "resend": "Renvoyer l'e-mail",
     "logout": "Se déconnecter",
     "errors": {
       "invalid_credentials": "E-mail ou mot de passe incorrect.",
-      "email_not_confirmed": "Confirme d'abord ton adresse avec le lien reçu par e-mail.",
-      "email_already_registered": "Un compte existe déjà avec cette adresse.",
-      "too_many_attempts": "Trop de tentatives. Réessaie dans quelques minutes.",
+      "email_not_confirmed": "Il te reste à confirmer ton adresse.",
+      "email_already_registered": "Cette adresse a déjà un compte AREA.",
+      "too_many_attempts": "On a mis la connexion en pause, par sécurité.",
       "invalid_input": "Adresse e-mail ou mot de passe invalide.",
-      "unknown": "Une erreur est survenue. Réessaie."
+      "unknown": "Une erreur est survenue."
+    },
+    "help": {
+      "invalid_credentials": "Vérifie l'adresse et les majuscules du mot de passe.",
+      "email_not_confirmed": "Clique sur le lien envoyé à {{email}}. Tu ne le trouves plus ?",
+      "email_already_registered": "Pas besoin d'en recréer un : connecte-toi, tes workflows t'attendent.",
+      "too_many_attempts": "Trop d'essais d'affilée. Tu pourras réessayer dans {{minutes}} min.",
+      "invalid_input": "Vérifie l'adresse e-mail, et que le mot de passe fait au moins 8 caractères.",
+      "unknown": "Réessaie dans un instant."
     }
+  },
+  "verify": {
+    "title": "Plus qu'un clic : vérifie ta boîte mail",
+    "sub": "On vient de t'envoyer un e-mail à cette adresse :",
+    "fix": "Corriger",
+    "todoTitle": "Ce qu'il faut faire",
+    "todo1": "Ouvre ta boîte mail",
+    "todo2": "Clique sur le lien de confirmation dans l'e-mail d'AREA",
+    "todo3": "Reviens ici, prêt à te connecter",
+    "gmail": "Ouvrir Gmail",
+    "outlook": "Ouvrir Outlook",
+    "spam": "Rien reçu ? Regarde dans les indésirables.",
+    "resent": "E-mail renvoyé. Regarde aussi dans les indésirables.",
+    "resendIn": "Renvoi possible dans {{seconds}} s"
   }
 }

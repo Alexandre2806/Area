@@ -1,0 +1,8 @@
+/* Design system d'AREA, repris de la maquette « AREA — maquettes web ».
+   Les noms de classes suivent ceux de la maquette, pour reprendre ses écrans facilement. */
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './auth.css';
+@import './app.css';

@@ -1,24 +1,26 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
-import Layout from './components/Layout'
+import AppLayout from './components/AppLayout'
 import PrivateRoute from './components/PrivateRoute'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
+import VerifyPage from './pages/VerifyPage'
 
 // Une route par écran du parcours ; chaque nouvelle page s'ajoute ici.
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<Layout />}>
-          <Route element={<PrivateRoute />}>
+        <Route element={<PrivateRoute />}>
+          <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
           </Route>
-          <Route path="login" element={<LoginPage />} />
-          <Route path="register" element={<RegisterPage />} />
-          <Route path="*" element={<NotFoundPage />} />
         </Route>
+        <Route path="login" element={<LoginPage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="verify" element={<VerifyPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )
