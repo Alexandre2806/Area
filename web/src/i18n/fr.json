@@ -13,6 +13,7 @@
     "noAccount": "Pas encore de compte ?",
     "haveAccount": "Déjà un compte ?",
     "registered": "Compte créé. Confirme ton adresse avec le lien reçu par e-mail, puis connecte-toi.",
+    "logout": "Se déconnecter",
     "errors": {
       "invalid_credentials": "E-mail ou mot de passe incorrect.",
       "email_not_confirmed": "Confirme d'abord ton adresse avec le lien reçu par e-mail.",

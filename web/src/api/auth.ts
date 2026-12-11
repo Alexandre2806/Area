@@ -1,4 +1,5 @@
 import { api } from './client'
+import { setTokens } from './session'
 
 // Codes d'erreur de l'auth renvoyés par le serveur (docs/api/README.md), traduits par les pages.
 export type AuthError =
@@ -23,6 +24,12 @@ export async function register(email: string, password: string): Promise<AuthErr
 }
 
 export async function login(email: string, password: string): Promise<AuthError | null> {
-  const { error } = await api.POST('/auth/login', { body: { email, password } })
+  const { data, error } = await api.POST('/auth/login', { body: { email, password } })
+  if (data) setTokens(data)
   return error ? errorCode(error) : null
+}
+
+// Le serveur n'a pas de route de déconnexion : il suffit d'oublier les tokens.
+export function logout() {
+  setTokens(null)
 }
