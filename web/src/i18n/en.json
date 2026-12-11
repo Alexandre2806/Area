@@ -13,6 +13,7 @@
     "noAccount": "No account yet?",
     "haveAccount": "Already have an account?",
     "registered": "Account created. Confirm your address with the link sent by email, then log in.",
+    "logout": "Log out",
     "errors": {
       "invalid_credentials": "Wrong email or password.",
       "email_not_confirmed": "Confirm your address first with the link sent by email.",
