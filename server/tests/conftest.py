@@ -1,6 +1,7 @@
 import os
 import tempfile
 
+os.environ["TOKEN_ENCRYPTION_KEY"] = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
 os.environ["JWT_SECRET"] = "test-secret-with-at-least-32-characters"
 os.environ["GOOGLE_CLIENT_ID"] = "test-google-id"
 os.environ["GOOGLE_CLIENT_SECRET"] = "test-google-secret"
