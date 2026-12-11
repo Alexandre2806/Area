@@ -143,8 +143,10 @@ select {
 .i-alert-triangle { --i: url('./icons/alert-triangle.svg'); }
 .i-arrow-right { --i: url('./icons/arrow-right.svg'); }
 .i-check { --i: url('./icons/check.svg'); }
+.i-check-circle { --i: url('./icons/check-circle.svg'); }
 .i-chevron-down { --i: url('./icons/chevron-down.svg'); }
 .i-chevron-up { --i: url('./icons/chevron-up.svg'); }
+.i-circle-dashed { --i: url('./icons/circle-dashed.svg'); }
 .i-clock { --i: url('./icons/clock.svg'); }
 .i-compass { --i: url('./icons/compass.svg'); }
 .i-external { --i: url('./icons/external.svg'); }

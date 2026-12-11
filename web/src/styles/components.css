@@ -518,3 +518,41 @@
     border-radius: 0;
   }
 }
+
+/* État de connexion d'un service : icône et texte de la même couleur. */
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.conn .i {
+  width: 14px;
+  height: 14px;
+}
+
+.conn.on {
+  color: var(--success);
+}
+
+/* Conseil discret pour guider l'utilisateur. */
+.coach {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--accent-subtle);
+  color: var(--accent-on-subtle);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.coach .i {
+  margin-top: 1px;
+}

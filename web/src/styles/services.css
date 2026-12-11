@@ -13,6 +13,14 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Haut de la carte : l'icône du service à gauche, son état de connexion à droite. */
+.svc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 /* Une action ou une réaction dans le tiroir de détail. */
 .cap {
   display: flex;

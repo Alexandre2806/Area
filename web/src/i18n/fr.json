@@ -118,6 +118,13 @@
       "time": "Heure",
       "weekday": "Jour de la semaine"
     },
+    "status": {
+      "none": "Aucune connexion nécessaire",
+      "on": "Connecté",
+      "off": "Non connecté"
+    },
+    "startTitle": "Par où commencer ?",
+    "startText": "Connecte le service que tu veux automatiser, en un clic. Le Timer marche tout de suite, sans connexion.",
     "items": {
       "timer": {
         "name": "Timer",

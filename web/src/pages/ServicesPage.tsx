@@ -2,9 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api } from '../api/client'
 import Help from '../components/Help'
-import { type Service, serviceIcon, useServiceText } from '../services'
+import { type Service, serviceAccount, serviceIcon, useServiceText } from '../services'
 
 type Capability = Service['actions'][number] | Service['reactions'][number]
+
+// none : aucune connexion nécessaire ; on : compte connecté ; off : pas encore connecté.
+type Status = 'none' | 'on' | 'off'
+
+const STATUS_ICONS: Record<Status, string> = { none: 'check', on: 'check-circle', off: 'circle-dashed' }
+
+function ConnectionBadge({ status }: { status: Status }) {
+  const { t } = useTranslation()
+  return (
+    <span className={`conn ${status}`}>
+      <span className={`i i-${STATUS_ICONS[status]}`} aria-hidden="true" />
+      {t(`services.status.${status}`)}
+    </span>
+  )
+}
 
 function ServiceIcon({ name }: { name: string }) {
   return (
@@ -61,7 +76,7 @@ function Capabilities({ service, kind }: { service: Service; kind: 'actions' | '
 }
 
 // Tiroir de détail : une vraie boîte de dialogue (focus gardé dedans, Échap pour fermer).
-function ServiceDetail({ service, onClose }: { service: Service; onClose: () => void }) {
+function ServiceDetail({ service, status, onClose }: { service: Service; status: Status; onClose: () => void }) {
   const { t } = useTranslation()
   const text = useServiceText(service.name)
   const ref = useRef<HTMLDialogElement>(null)
@@ -72,9 +87,12 @@ function ServiceDetail({ service, onClose }: { service: Service; onClose: () => 
     <dialog ref={ref} className="drawer" aria-labelledby="detail-title" onClose={onClose}>
       <div className="drawer-head">
         <ServiceIcon name={service.name} />
-        <h2 className="t-h2 grow" id="detail-title">
-          {text('name', service.name)}
-        </h2>
+        <div className="stack grow">
+          <h2 className="t-h2" id="detail-title">
+            {text('name', service.name)}
+          </h2>
+          <ConnectionBadge status={status} />
+        </div>
         <form method="dialog">
           <button className="btn btn-ghost btn-icon" aria-label={t('services.close')}>
             <span className="i i-x" aria-hidden="true" />
@@ -90,14 +108,19 @@ function ServiceDetail({ service, onClose }: { service: Service; onClose: () => 
   )
 }
 
-function ServiceCard({ service, onDetail }: { service: Service; onDetail: () => void }) {
+type CardProps = { service: Service; status: Status; onDetail: () => void }
+
+function ServiceCard({ service, status, onDetail }: CardProps) {
   const { t } = useTranslation()
   const text = useServiceText(service.name)
   const name = text('name', service.name)
 
   return (
     <li className="card svc-card">
-      <ServiceIcon name={service.name} />
+      <div className="svc-card-top">
+        <ServiceIcon name={service.name} />
+        <ConnectionBadge status={status} />
+      </div>
       <div className="stack g4 grow">
         <h2 className="t-h2">{name}</h2>
         <p className="t-2">{text('desc', service.description)}</p>
@@ -109,7 +132,7 @@ function ServiceCard({ service, onDetail }: { service: Service; onDetail: () => 
       <div className="hstack g8">
         <button
           type="button"
-          className="btn btn-secondary btn-sm"
+          className={`btn btn-sm ${status === 'off' ? 'btn-ghost' : 'btn-secondary'}`}
           aria-label={`${t('services.detail')}, ${name}`}
           onClick={onDetail}
         >
@@ -126,14 +149,27 @@ export default function ServicesPage() {
   const [services, setServices] = useState<Service[]>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [connected, setConnected] = useState<string[]>([])
   const [detail, setDetail] = useState<Service>()
 
   useEffect(() => {
-    api
-      .GET('/about.json')
-      .then(({ data }) => (data ? setServices(data.server.services) : setFailed(true)))
+    Promise.all([api.GET('/about.json'), api.GET('/oauth/subscriptions')])
+      .then(([about, subscriptions]) => {
+        if (!about.data || !subscriptions.data) return setFailed(true)
+        setServices(about.data.server.services)
+        setConnected(subscriptions.data.map((subscription) => subscription.service))
+      })
       .catch(() => setFailed(true))
   }, [attempt])
+
+  function statusOf(service: Service): Status {
+    const account = serviceAccount(service.name)
+    if (!account) return 'none'
+    return connected.includes(account) ? 'on' : 'off'
+  }
+
+  // Tant qu'aucun compte n'est connecté, on explique par où commencer.
+  const fresh = services?.every((service) => statusOf(service) !== 'on')
 
   function retry() {
     setFailed(false)
@@ -157,15 +193,28 @@ export default function ServicesPage() {
             </button>
           </Help>
         )}
+        {fresh && (
+          <p className="coach">
+            <span className="i i-14 i-info" aria-hidden="true" />
+            <span>
+              <strong>{t('services.startTitle')}</strong> {t('services.startText')}
+            </span>
+          </p>
+        )}
         {services && (
           <ul className="grid-auto" aria-label={t('services.list')}>
             {services.map((service) => (
-              <ServiceCard key={service.name} service={service} onDetail={() => setDetail(service)} />
+              <ServiceCard
+                key={service.name}
+                service={service}
+                status={statusOf(service)}
+                onDetail={() => setDetail(service)}
+              />
             ))}
           </ul>
         )}
       </div>
-      {detail && <ServiceDetail service={detail} onClose={() => setDetail(undefined)} />}
+      {detail && <ServiceDetail service={detail} status={statusOf(detail)} onClose={() => setDetail(undefined)} />}
     </>
   )
 }
