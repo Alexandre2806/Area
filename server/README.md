@@ -69,5 +69,9 @@ Les tests utilisent SQLite par défaut. Pour les lancer sur PostgreSQL : `TEST_D
 | `RATE_LIMIT_ATTEMPTS` / `RATE_LIMIT_SECONDS` | tentatives permises par IP et par email sur inscription et connexion | `5` / `60` |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | app OAuth Google | aucune (service désactivé) |
 | `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | app OAuth Discord | aucune (service désactivé) |
+| `DISCORD_BOT_TOKEN` | token du bot Discord (réactions Discord) | aucune |
 | `OAUTH_STATE_MINUTES` | durée du `state` OAuth | `10` |
+| `HOOKS_ENABLED` | lance les hooks avec le serveur (`true` / `false`) | `true` |
+| `HOOKS_POLL_SECONDS` | intervalle entre deux passages des hooks, moins de 60 pour le Timer | `20` |
+| `TIMEZONE` | fuseau horaire du Timer | `Europe/Paris` |
 | `TEST_DATABASE_URL` | base utilisée par les tests | fichier SQLite temporaire |
